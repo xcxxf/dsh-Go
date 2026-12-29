@@ -1,0 +1,65 @@
+{
+  "name": "wanxin-research",
+  "version": "0.1.0",
+  "private": true,
+  "description": "万心研究：深度研究（deep-research）与多模型会审（multi-model-review）技能，适用于 DSH Go 原生插件。",
+  "type": "module",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "skills",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "dsh": ">=0.2.1-rc.2 <0.4.0-0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "dshGo": {
+    "v": 1,
+    "title": {
+      "zh": "万心研究",
+      "en": "Wanxin Research"
+    },
+    "icon": "search",
+    "wants": [],
+    "contributes": {
+      "composer.actions": [
+        {
+          "id": "wx-deep-research",
+          "label": {
+            "zh": "深研",
+            "en": "Deep"
+          },
+          "icon": "search",
+          "effect": {
+            "type": "insert",
+            "text": "请使用 deep-research 技能，深度研究以下主题："
+          }
+        },
+        {
+          "id": "wx-model-review",
+          "label": {
+            "zh": "会审",
+            "en": "Review"
+          },
+          "icon": "team",
+          "effect": {
+            "type": "insert",
+            "text": "请使用 multi-model-review 技能，让多个模型会审以下问题："
+          }
+        }
+      ]
+    }
+  }
+}

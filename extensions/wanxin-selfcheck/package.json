@@ -1,0 +1,54 @@
+{
+  "name": "wanxin-selfcheck",
+  "version": "0.1.0",
+  "private": true,
+  "description": "万心体检：给 DSH Go 做一个只读、离线的环境体检，生成脱敏 Markdown 报告（模型/搜索/手机操控等联网项只列出未检查）。",
+  "type": "module",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "skills",
+    "scripts",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "dsh": ">=0.2.1-rc.2 <0.4.0-0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "dshGo": {
+    "v": 1,
+    "title": {
+      "zh": "万心体检",
+      "en": "Wanxin Check"
+    },
+    "icon": "check",
+    "wants": [],
+    "contributes": {
+      "composer.actions": [
+        {
+          "id": "wx-selfcheck",
+          "label": {
+            "zh": "体检",
+            "en": "Check"
+          },
+          "icon": "check",
+          "effect": {
+            "type": "insert",
+            "text": "请使用 self-check 技能，给这台手机上的 DSH Go 做一次体检，并把报告保存到工作区。"
+          }
+        }
+      ]
+    }
+  }
+}
