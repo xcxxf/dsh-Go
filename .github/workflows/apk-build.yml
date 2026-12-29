@@ -129,6 +129,32 @@ jobs:
           # （assets/、jniLibs/、build-report.json）；必须落到 arm64-v8a/ 下，
           # 否则 build-apk.sh 的 check_runtime_bundle.py 会报 missing runtime manifest。
           path: runtime/out/arm64-v8a
+      - name: Import signing key (optional)
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [ -z "${KEYSTORE_BASE64:-}" ]; then
+            echo "No ANDROID_KEYSTORE_BASE64 secret: falling back to debug signing (test builds only)."
+            exit 0
+          fi
+          : "${STORE_PASSWORD:?missing ANDROID_KEYSTORE_PASSWORD}"
+          : "${KEY_ALIAS:?missing ANDROID_KEY_ALIAS}"
+          : "${KEY_PASSWORD:?missing ANDROID_KEY_PASSWORD}"
+          store="$RUNNER_TEMP/wanxin.jks"
+          umask 077
+          printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$store"
+          umask 022
+          {
+            printf 'storeFile=%s\n' "$store"
+            printf 'storePassword=%s\n' "$STORE_PASSWORD"
+            printf 'keyAlias=%s\n' "$KEY_ALIAS"
+            printf 'keyPassword=%s\n' "$KEY_PASSWORD"
+          } > app/android/key.properties
+          echo "Signing with the repository keystore (alias $KEY_ALIAS)."
       - name: Build APK
         env:
           DSH_BETA_TOKEN_FILE: ""
@@ -170,3 +196,6 @@ jobs:
           path: dist/
           retention-days: 14
           if-no-files-found: error
+      - name: Remove the signing key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/wanxin.jks" app/android/key.properties
