@@ -119,12 +119,13 @@ android {
     }
 
     defaultConfig {
-        applicationId = "io.github.ccch1mneyyy.dsh_app"
+        // 万心自有构建：新包名，避免和官方 DSH Go / 旧万心（com.siyuan.xiaod）冲突。
+        applicationId = "com.siyuan.wanxin"
         if (variantSuffix.isNotEmpty()) applicationIdSuffix = variantSuffix
         manifestPlaceholders["appLabel"] = when {
-            runBuild -> "DSH Run"
-            sideBuild -> "DSH Go 测试"
-            else -> "DSH Go"
+            runBuild -> "万心 Run"
+            sideBuild -> "万心 测试"
+            else -> "万心"
         }
         // java.nio.file (symlinks while unpacking the rootfs) needs API 26.
         minSdk = 26
