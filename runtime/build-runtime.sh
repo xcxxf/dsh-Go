@@ -86,8 +86,6 @@ declare -A PIN=(
   [libandroid-shmem_0.7_x86_64.deb]=ffa9e4c87467b158b148d0ff92dda796aa038276c2075af3269cdcdb06f25797
   [cpython-3.12.15+20261021-aarch64-unknown-linux-gnu-install_only_stripped.tar.gz]=b4567aa5a11f51b540c4dfd9e082ebf23e554f8ac17b85caa6cea23e83693394
   [cpython-3.12.15+20261021-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz]=6d7521138fd33afddc1ccd08abb007d9a2829e38117c2576f9efdc0ec73ce772
-  # GPL-2.0 source of the proot binary (same archive Termux's build recipe pins); used for COPYING.
-  [proot-v5.1.107.106.zip]=a022a29b3a559b875307618dbc29ba3d94b1441cd07a673bb6a9dddd9c64734f
 )
 
 log() { printf '\033[1;34m[runtime %s]\033[0m %s\n' "$(date +%H:%M:%S)" "$*" >&2; }
@@ -391,7 +389,7 @@ build_abi() {
   mkdir -p "$work"
   rm -rf "$out"; mkdir -p "$assets/licenses" "$jni"
 
-  local base node proot_deb talloc_deb shmem_deb proot_src
+  local base node proot_deb talloc_deb shmem_deb
   base="$(ubuntu_base "$ubuntu_arch")"
   node="$(node_dist "$node_arch")"
   ubuntu_extra_debs "$ubuntu_arch" "$base" > "$work/extra-debs.txt"   # set -e aborts on any failure inside
@@ -401,8 +399,6 @@ build_abi() {
   proot_deb="$(termux_deb proot "$PROOT_VERSION" "$termux_arch")"
   talloc_deb="$(termux_deb libtalloc "$TALLOC_VERSION" "$termux_arch")"
   shmem_deb="$(termux_deb libandroid-shmem "$SHMEM_VERSION" "$termux_arch")"
-  proot_src="$CACHE/termux/proot-v$PROOT_VERSION.zip"
-  fetch "https://github.com/termux/proot/archive/v$PROOT_VERSION.zip" "$proot_src" "$(pin_of "proot-v$PROOT_VERSION.zip")"
 
   # -- jniLibs: Termux binaries, renamed lib*.so so the package manager extracts them --
   local debx="$work/debs"; rm -rf "$debx"
@@ -447,13 +443,9 @@ for name, (pkg, ver, deb, inner, patch, orig) in src.items():
     }
 json.dump(res, open(out, "w"), indent=2)
 PYEOF
-  # licenses for the native bits
-  python3 -I - "$proot_src" "$assets/licenses/proot-COPYING.txt" <<'PYEOF'
-import sys, zipfile
-z = zipfile.ZipFile(sys.argv[1])
-name = next(n for n in z.namelist() if n.endswith("/COPYING") and n.count("/") == 1)
-open(sys.argv[2], "wb").write(z.read(name))
-PYEOF
+  # licenses for the native bits. proot COPYING is kept in-tree: GitHub archive zips are not
+  # byte-stable across downloads, so pinning the archive hash made builds flaky.
+  cp "$HERE/licenses/proot-COPYING.txt" "$assets/licenses/proot-COPYING.txt"
   cp "$debx/data/data/com.termux/files/usr/share/doc/libandroid-shmem/copyright" "$assets/licenses/libandroid-shmem-copyright.txt"
   sed -n '1,/\*\//p' "$tprefix/include/talloc.h" > "$assets/licenses/libtalloc-notice.txt"
 
