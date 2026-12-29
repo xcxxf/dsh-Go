@@ -35,6 +35,9 @@ BOOT_CACHE_SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", 
 LOCAL_WEB = "/opt/dsh-go/local-web.mjs"
 LOCAL_WEB_SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "boot", "local-web.mjs")
 DIRECT_SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "direct")
+# 万心扩展：仓库 extensions/ 下的本地 DSH Go 插件，预装进 rootfs 并由 overlay 按绝对路径加载。
+REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+WANXIN_EXTENSIONS = ("wanxin-research", "wanxin-selfcheck")
 PNPM_BINS = {"pnpm": "pnpm.mjs", "pnpx": "pnpx.mjs", "pn": "pnpm.mjs", "pnx": "pnpx.mjs"}
 # Only these app-owned paths may change during an engine upgrade. Python (including
 # pip packages), dpkg, /usr and the rest of /usr/local remain the user's system.
@@ -1079,6 +1082,18 @@ def overlay_entries(runtime_info, with_python=False, with_pnpm=False, with_bridg
         if name.endswith(".mjs"):
             with open(os.path.join(DIRECT_SRC, name), "rb") as src:
                 E["opt/dsh-go/direct/" + name] = Entry("file", 0o644, data=src.read(), origin="overlay")
+    # 万心扩展插件随 rootfs 打包；不写用户 profile，由 overlay 按路径加载（技能 + 原生胶囊）。
+    for extension in WANXIN_EXTENSIONS:
+        source_root = os.path.join(REPO_ROOT, "extensions", extension)
+        if not os.path.isdir(source_root):
+            continue
+        for root, dirs, files in os.walk(source_root):
+            dirs[:] = sorted(d for d in dirs if d not in ("node_modules", ".git", "test"))
+            for file in sorted(files):
+                full = os.path.join(root, file)
+                rel = os.path.relpath(full, source_root).replace(os.sep, "/")
+                with open(full, "rb") as src:
+                    E["opt/dsh-go/extensions/%s/%s" % (extension, rel)] = Entry("file", 0o644, data=src.read(), origin="overlay")
     f("usr/local/bin/dsh",
       "#!/bin/sh\n"
       "# dsh-app shim: run the bundled DeepSeek Harness CLI with the bundled Node.\n"
@@ -1119,6 +1134,13 @@ def overlay_entries(runtime_info, with_python=False, with_pnpm=False, with_bridg
                       "      config:\n"
                       "        appExecHosts: true\n" % DSH_GO_BRIDGE)
             patch += bridge_shared_rows()
+            patch += ("#\n"
+                      "# 万心扩展：从 rootfs 按绝对路径加载（不写用户 profile；App 从包目录读取 dshGo 清单）。\n"
+                      "- insert:\n"
+                      "    - id: wanxin-research\n"
+                      "      name: /opt/dsh-go/extensions/wanxin-research/lib/index.js\n"
+                      "    - id: wanxin-selfcheck\n"
+                      "      name: /opt/dsh-go/extensions/wanxin-selfcheck/lib/index.js\n")
         f(DSH_WEB_PATCH.lstrip("/"), patch)
     d("root/.dsh", 0o700)
     d("root/.l2s", 0o700)          # PROOT_L2S_DIR: hard-link backing files (kept with /root on upgrade)
