@@ -1,0 +1,172 @@
+# 自定义构建：在 GitHub 托管的 Ubuntu x86_64 runner 上构建带修改的 arm64 APK。
+# 在 fork 仓库的 Actions 页手动运行（workflow_dispatch），不需要电脑、签名密钥或官方内测令牌。
+# 默认构建 --side 测试包（包名 ...dsh_app.test，名称「DSH Go 测试」），可与官方 DSH Go 并存；
+# 正式自有品牌包需要改名/换图标/自己的签名，之后再配置。
+name: Custom APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      version_name:
+        description: "版本名（如 2.3.4-custom.1；比官方高可避免升级提示）"
+        required: true
+        default: "2.3.4-custom.1"
+        type: string
+      side:
+        description: "构建并存的测试包（.test 包名；关掉则与官方包同名，需要先卸载官方版；均为 debug 签名）"
+        required: true
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: custom-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  TZ: Asia/Shanghai
+  # 托管 runner 在美国，阿里云 Maven 镜像慢且不稳；上游 CI 在托管 runner 上也是关掉的
+  DSH_MAVEN_MIRRORS: "0"
+  FLUTTER_VERSION: 3.47.7
+  # Flutter 3.47.7 的默认值；如果之后 Flutter 升级，需要一起核对
+  NDK_VERSION: 28.2.13676358
+
+jobs:
+  runtime:
+    name: Build arm64 runtime
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Restore runtime downloads cache
+        uses: actions/cache@v4
+        with:
+          path: runtime/.cache
+          key: runtime-downloads-v1-${{ hashFiles('runtime/build-runtime.sh', 'runtime/locks/**') }}
+          restore-keys: runtime-downloads-v1-
+      - name: Build runtime (arm64-v8a)
+        run: bash runtime/build-runtime.sh arm64-v8a
+      - name: Check runtime bundle
+        run: python3 -I tooling/check_runtime_bundle.py arm64
+      - uses: actions/upload-artifact@v4
+        with:
+          name: custom-runtime-arm64
+          path: |
+            runtime/out/arm64-v8a
+            !runtime/out/arm64-v8a/debug/**
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: error
+
+  apk:
+    name: Build custom arm64 APK
+    needs: runtime
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Free disk space
+        run: |
+          set -euo pipefail
+          df -h /
+          SDK="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          # 本构建只需要 NDK 28.2、platform 36、build-tools 36；镜像自带的其它 NDK、
+          # 模拟器和 system image 用不到，先清掉（托管 runner 可用磁盘只有十几 GB）。
+          sudo rm -rf "$SDK"/ndk/* "$SDK"/emulator "$SDK"/system-images 2>/dev/null || true
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/heroku 2>/dev/null || true
+          df -h /
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Setup Flutter
+        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - name: Install Android NDK
+        run: |
+          set -euo pipefail
+          SDK="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          echo "SDK=$SDK"
+          SM="$SDK/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SM" ]; then SM="$(command -v sdkmanager || true)"; fi
+          [ -n "$SM" ] && [ -x "$SM" ] || { echo "sdkmanager not found under $SDK/cmdline-tools" >&2; exit 1; }
+          yes | "$SM" --sdk_root="$SDK" --licenses >/dev/null || true
+          # ndk 是必需的（tawcroot/root-pty 固定 28.2）；platform/build-tools 一般已在镜像里，
+          # 一起 install 只是防止镜像更新后缺件（已安装时是 no-op）。
+          "$SM" --sdk_root="$SDK" --install "ndk;${NDK_VERSION}" "platforms;android-36" "build-tools;36.0.0"
+          {
+            echo "ANDROID_HOME=$SDK"
+            echo "ANDROID_SDK_ROOT=$SDK"
+            # 镜像默认 ANDROID_NDK_HOME 指向 NDK 27.3；tawcroot/root-pty 优先读它并校验
+            # 版本，不覆盖的话 release 构建会在 libtawcroot.so 处直接失败。
+            echo "ANDROID_NDK_HOME=$SDK/ndk/$NDK_VERSION"
+            echo "ANDROID_NDK_ROOT=$SDK/ndk/$NDK_VERSION"
+          } >> "$GITHUB_ENV"
+          flutter config --no-analytics --android-sdk "$SDK" >/dev/null || true
+          flutter precache --android
+      - name: Use the official Gradle distribution
+        run: |
+          # 仓库 wrapper 指向 mirrors.cloud.tencent.com；托管 runner 在美国，换回官方源
+          # （只改本次 checkout，不影响上游）。
+          sed -i 's#mirrors\.cloud\.tencent\.com/gradle/#services.gradle.org/distributions/#' \
+            app/android/gradle/wrapper/gradle-wrapper.properties
+          grep distributionUrl app/android/gradle/wrapper/gradle-wrapper.properties
+      - name: Download runtime
+        uses: actions/download-artifact@v4
+        with:
+          name: custom-runtime-arm64
+          # 上传的是 runtime/out/arm64-v8a 这个目录，artifact 根就是它的内容
+          # （assets/、jniLibs/、build-report.json）；必须落到 arm64-v8a/ 下，
+          # 否则 build-apk.sh 的 check_runtime_bundle.py 会报 missing runtime manifest。
+          path: runtime/out/arm64-v8a
+      - name: Build APK
+        env:
+          DSH_BETA_TOKEN_FILE: ""
+          VERSION_NAME: ${{ inputs.version_name }}
+          SIDE: ${{ inputs.side }}
+        run: |
+          set -euo pipefail
+          args=(-f arm64 --no-companion --no-star --build-name "$VERSION_NAME")
+          if [ "$SIDE" = "true" ]; then
+            args+=(--side)
+          fi
+          bash tooling/build-apk.sh "${args[@]}"
+      - name: Show APK info
+        env:
+          VERSION_NAME: ${{ inputs.version_name }}
+        run: |
+          set -euo pipefail
+          # build-apk.sh -f arm64 的正式包固定是 app-arm64-release.apk（--side 不改文件名）。
+          APK=app/build/app/outputs/flutter-apk/app-arm64-release.apk
+          [ -f "$APK" ] || { ls -lh app/build/app/outputs/flutter-apk/ >&2 || true; exit 1; }
+          SDK="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          AAPT2="$(find "$SDK/build-tools" -maxdepth 2 -type f -name aapt2 2>/dev/null | sort -V | tail -n 1 || true)"
+          if [ -n "$AAPT2" ]; then "$AAPT2" dump badging "$APK" | grep -E '^package:' || true; fi
+          APKSIGNER="$(find "$SDK/build-tools" -maxdepth 2 -type f -name apksigner 2>/dev/null | sort -V | tail -n 1 || true)"
+          if [ -n "$APKSIGNER" ]; then
+            "$APKSIGNER" verify --print-certs "$APK" | grep -E 'Signer #1 certificate (DN|SHA-256)' || true
+          fi
+          # 只上传 dist/：APK 和校验和放同一目录，artifact 内部是平铺的文件；
+          # 不要把 /tmp 里的文件一起传，否则根目录取最小公共祖先 /，包内路径会变成
+          # home/runner/work/... 和 tmp/...。
+          mkdir -p dist
+          name="dsh-go-${VERSION_NAME}-arm64-release.apk"
+          cp "$APK" "dist/$name"
+          (cd dist && sha256sum "$name" | tee SHA256SUMS)
+          ls -lh dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: custom-apk-${{ inputs.version_name }}
+          path: dist/
+          retention-days: 14
+          if-no-files-found: error
