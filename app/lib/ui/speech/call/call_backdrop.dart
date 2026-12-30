@@ -480,7 +480,7 @@ class _SeaSwatch extends StatelessWidget {
         gradient: RadialGradient(
           center: Alignment(0, -0.15),
           radius: 0.42,
-          colors: [Color(0xFFB9E9FF), Color(0xFF4D6BFE), Color(0x004D6BFE)],
+          colors: [Color(0xFFB9E9FF), Color(0xFFD9A441), Color(0x004D6BFE)],
           stops: [0, 0.45, 1],
         ),
       ),

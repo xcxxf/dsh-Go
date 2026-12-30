@@ -17,7 +17,7 @@ import '../theme/app_icons.dart';
 import '../theme/theme.dart';
 import 'empty_actions.dart';
 import 'widgets/stream_row.dart' show StreamChevron;
-import 'widgets/whale_tail.dart';
+import '../shell/brand_mark.dart';
 
 /// 一条建议:一枚带色底的线性小图标 + 标题 + 一行说明,点了把 [prompt] 填进输入条
 /// 或执行自定义 [onTap]（ui.json / 插件 starter）。
@@ -369,9 +369,9 @@ class ChatEmptyState extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               // The pet stands on the composer below: one mascot a screen,
-              // so the still whale tail fades while the pet is drawn. Its
+              // so the still brand mark fades while the pet is drawn. Its
               // room stays, so nothing moves when the pet comes and goes.
-              // A page's own head stands where the whale tail does.
+              // A page's own head stands where the brand mark does.
               if (hero case final hero?)
                 enter(
                   Padding(
@@ -516,7 +516,7 @@ class ChatEmptyState extends StatelessWidget {
             ),
             child: Padding(
               padding: EdgeInsets.all((compact ? 8 : 10) * scale),
-              child: WhaleTail(still: true, height: (compact ? 20 : 26) * scale, color: scheme.primary),
+              child: BrandMark(size: (compact ? 20 : 26) * scale, color: scheme.onPrimaryContainer),
             ),
           );
     final glyph = emptySpec.heroGlyph;
@@ -524,14 +524,9 @@ class ChatEmptyState extends StatelessWidget {
     TextStyle glyphStyle(double size, Color color) =>
         theme.textTheme.displaySmall!.copyWith(fontSize: size * scale, height: 1.1, color: color);
     return switch (emptySpec.heroStyle) {
-      ThemeHeroStyle.whale => WhaleTail(
-        still: true,
-        height: (compact ? 30 : 40) * scale,
-        // Under a pack the tail takes the pack's colour; lifted on dark, where 0.4 sinks into the page.
-        color: themeStyle.pack == null
-            ? whaleColorFor(theme.brightness).withValues(alpha: 0.4)
-            : scheme.primary.withValues(alpha: theme.brightness == Brightness.dark ? 0.6 : 0.45),
-      ),
+      // 万心: the default and theme-pack `whale` hero is our black goldfish, never
+      // the retired whale tail.
+      ThemeHeroStyle.whale => BrandMark(size: (compact ? 30 : 40) * scale),
       ThemeHeroStyle.glyph when glyph != null => Text(glyph, style: glyphStyle(compact ? 32 : 40, scheme.primary)),
       ThemeHeroStyle.seal when glyph != null => Transform.rotate(
         angle: -4 * math.pi / 180,

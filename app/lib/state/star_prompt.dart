@@ -29,8 +29,9 @@ import 'voice_state.dart';
 /// The release switch: `--dart-define=DSH_STAR_PROMPT=true` on the public build.
 const starPromptEnabled = bool.fromEnvironment('DSH_STAR_PROMPT');
 
-/// The switch as the app reads it (tests turn it on).
-final starPromptGateProvider = Provider<bool>((ref) => starPromptEnabled);
+/// The switch as the app reads it. 万心 never asks for GitHub stars, whatever
+/// build flags carry; tests may still override this provider.
+final starPromptGateProvider = Provider<bool>((ref) => false);
 
 /// Where 「去 GitHub 点 Star」 goes: the public repository's page (its releases
 /// are the app's updates).

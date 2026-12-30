@@ -16,7 +16,6 @@ import '../../state/android_features.dart';
 import '../../state/ask_ai.dart' show askAiAvailableProvider;
 import '../../state/balance_state.dart';
 import '../../state/connection_state.dart';
-import '../../state/easter_egg_state.dart';
 import '../../state/engine_settings_state.dart';
 import '../../state/features_state.dart';
 import '../../state/hosts_state.dart';
@@ -40,8 +39,6 @@ import '../engine/engine_status.dart';
 import '../engine_settings/engine_settings_hub.dart';
 import '../engine_settings/web_search_page.dart';
 import 'media_settings_page.dart';
-import 'stargazer_plaque.dart' show StargazerHubPill, WhaleIslandSettingsBanner;
-import '../features/feature_catalog.dart' show communityPage;
 import '../features/feature_format.dart' show permissionName;
 import '../features/permission_page.dart';
 import '../onboarding/api_key_page.dart' show maskApiKey;
@@ -181,7 +178,6 @@ class SettingsScreen extends ConsumerWidget {
                 ),
         ),
         const SettingsOverview(),
-        if (slim.shows(SlimFeature.whaleIsland)) const WhaleIslandSettingsBanner(),
         SettingsSection(
           title: l10n.hubGroupAi,
           children: [
@@ -413,13 +409,6 @@ class SettingsScreen extends ConsumerWidget {
                 value: Text(l10n.askAiTooltip),
                 onTap: () => unawaited(askAi(context, AskAiTopic.overview)),
               ),
-            if (slim.shows(SlimFeature.community))
-              SettingsTile(
-                icon: AppIcons.community,
-                tint: SettingsHues.help,
-                spot: Spots.community,
-                onTap: () => _push(context, communityPage()),
-              ),
             SettingsTile(
               icon: AppIcons.diagnostics,
               tint: SettingsHues.help,
@@ -432,8 +421,6 @@ class SettingsScreen extends ConsumerWidget {
               spot: SettingsIndex.entry(SettingsPageId.about),
               value: newVersion
                   ? UpdateBadge(l10n.hubAboutNewVersion)
-                  : ref.watch(easterEggProvider.select((s) => s.isStargazer))
-                  ? StargazerHubPill(version: update.current.name)
                   : Text(update.current.name, style: AppType.tabular(Theme.of(context).textTheme.bodyMedium!)),
               onTap: () => _push(context, const AboutPage()),
             ),

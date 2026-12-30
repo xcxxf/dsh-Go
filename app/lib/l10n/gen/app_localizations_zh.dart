@@ -5357,13 +5357,13 @@ class L10nZh extends L10n {
   String get botsPetSettings => '宠物设置';
 
   @override
-  String get botsPetDeepy => 'Deepy 小鲸鱼';
+  String get botsPet黑金鱼 => '黑金鱼 小金鱼';
 
   @override
-  String get botsPetWhaleGirl => '鲸娘';
+  String get botsPetWhaleGirl => '黑金鱼';
 
   @override
-  String get botsPetPinkFish => '小粉鱼';
+  String get botsPetPinkFish => '小金鱼';
 
   @override
   String get botsPetNone => '不显示';
@@ -14978,7 +14978,7 @@ class L10nZh extends L10n {
   String get harmonyKwAccent => '颜色,主题色,强调色';
 
   @override
-  String get harmonyKwPets => '宠物,小鲸,桌宠,鲸鱼';
+  String get harmonyKwPets => '宠物,小鲸,桌宠,金鱼';
 
   @override
   String get harmonyKwVoice => '语音识别,麦克风,听写,说话,语音';
@@ -16684,18 +16684,18 @@ class L10nZh extends L10n {
   String get stargazerSwitchAccount => '切换 GitHub 账号';
 
   @override
-  String get whaleIslandTitle => '鲸屿 · 3D 盒庭';
+  String get whaleIslandTitle => '金鱼岛 · 3D 盒庭';
 
   @override
   String whaleIslandNumberedTitle(int serialNo) {
-    return '第 $serialNo 号鲸屿';
+    return '第 $serialNo 号金鱼岛';
   }
 
   @override
-  String get whaleIslandCardLitPendingSubtitle => '暖灯已亮 · 同步领取你的全球鲸屿编号';
+  String get whaleIslandCardLitPendingSubtitle => '暖灯已亮 · 同步领取你的全球金鱼岛编号';
 
   @override
-  String get whaleIslandOneTapStarCta => '一键前往点 Star，领取我的专属鲸屿';
+  String get whaleIslandOneTapStarCta => '一键前往点 Star，领取我的专属金鱼岛';
 
   @override
   String whaleIslandVerifyNowSignedIn(String login) {
@@ -16729,35 +16729,35 @@ class L10nZh extends L10n {
   String get whaleIslandCamOverview => '全览';
 
   @override
-  String get whaleIslandCamWhale => '小鲸鱼';
+  String get whaleIslandCamWhale => '小金鱼';
 
   @override
   String get whaleIslandCamPlaque => '铭牌';
 
   @override
-  String get whaleIslandSyncNumber => '同步鲸屿编号';
+  String get whaleIslandSyncNumber => '同步金鱼岛编号';
 
   @override
-  String get whaleIslandSyncingNumber => '正在领取全球鲸屿编号…';
+  String get whaleIslandSyncingNumber => '正在领取全球金鱼岛编号…';
 
   @override
-  String get whaleIslandClaimSyncError => 'Star 已核验成功！鲸屿发号服务暂时未连上，可随时轻点「同步鲸屿编号」补领全球顺号。';
+  String get whaleIslandClaimSyncError => 'Star 已核验成功！金鱼岛发号服务暂时未连上，可随时轻点「同步金鱼岛编号」补领全球顺号。';
 
   @override
-  String get whaleIslandClaimUnauthorized => 'GitHub 登录态已失效，请重新连接后同步鲸屿编号。';
+  String get whaleIslandClaimUnauthorized => 'GitHub 登录态已失效，请重新连接后同步金鱼岛编号。';
 
   @override
-  String get whaleIslandStageLoading => '正在点亮 3D 鲸屿暖灯…';
+  String get whaleIslandStageLoading => '正在点亮 3D 金鱼岛暖灯…';
 
   @override
-  String get whaleIslandStageUnavailable => '3D 鲸屿引擎暂时无法加载，可稍后重试。';
+  String get whaleIslandStageUnavailable => '3D 金鱼岛引擎暂时无法加载，可稍后重试。';
 
   @override
   String get whaleIslandZeroScopeNote => '零仓库写权限 · 仅核验公开点星状态';
 
   @override
   String whaleIslandUnlockCelebration(int serialNo) {
-    return '欢迎回家，第 $serialNo 号鲸屿的主人';
+    return '欢迎回家，第 $serialNo 号金鱼岛的主人';
   }
 
   @override
@@ -16766,7 +16766,7 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get whaleIslandSettingsEntryTitle => '鲸屿 · 专属 3D 小屋';
+  String get whaleIslandSettingsEntryTitle => '金鱼岛 · 专属 3D 小屋';
 
   @override
   String get whaleIslandSettingsEntryUnlit => '点 Star 领取专属编号';
@@ -16776,7 +16776,7 @@ class L10nZh extends L10n {
 
   @override
   String whaleIslandSettingsEntryLit(int serial) {
-    return '第 $serial 号鲸屿 · 进入 360° 盒庭';
+    return '第 $serial 号金鱼岛 · 进入 360° 盒庭';
   }
 
   @override
@@ -16792,7 +16792,7 @@ class L10nZh extends L10n {
   String get whaleIslandPosterBtn => '卡片';
 
   @override
-  String get whaleIslandPosterTitle => '鲸屿卡片';
+  String get whaleIslandPosterTitle => '金鱼岛卡片';
 
   @override
   String get whaleIslandPosterSave => '保存到相册';
@@ -16810,7 +16810,7 @@ class L10nZh extends L10n {
   String get whaleIslandPosterUnlitHint => '点亮 Star，领取你的编号';
 
   @override
-  String get whaleIslandCardUnnumbered => '鲸屿 · 待编号';
+  String get whaleIslandCardUnnumbered => '金鱼岛 · 待编号';
 
   @override
   String get whaleIslandCardPalette => '卡片配色';
@@ -26899,7 +26899,7 @@ class L10nZh extends L10n {
   String get searchKwTheme => '外观,配色,颜色,主题色,强调色,图标';
 
   @override
-  String get searchKwPets => '宠物,小鲸,桌宠,悬浮,鲸鱼';
+  String get searchKwPets => '宠物,小鲸,桌宠,悬浮,金鱼';
 
   @override
   String get searchKwPerformance => '省电,流畅,卡顿,发热,轻量,完整';
@@ -27252,7 +27252,7 @@ class L10nZh extends L10n {
   String get searchNeedsSlimShown => '已在精简模式里收起';
 
   @override
-  String get searchKwSlimMode => '精简,简洁,收起,隐藏,功能太多,臃肿,伙伴,小屋,酒馆,桌宠,宠物,鲸屿,社区,论坛';
+  String get searchKwSlimMode => '精简,简洁,收起,隐藏,功能太多,臃肿,伙伴,小屋,酒馆,桌宠,宠物,金鱼岛,社区,论坛';
 
   @override
   String get searchKwAgents => 'Agent,Claude,Codex,Antigravity,agy,外部 Agent,登录 Agent,权限模式,跳过权限';
@@ -27683,7 +27683,7 @@ class L10nZh extends L10n {
   String get shellEngineLogs => '引擎日志';
 
   @override
-  String get shellWelcomeMessage => '把 DeepSeek 智能体\n装进口袋';
+  String get shellWelcomeMessage => '黑金相伴\n万心所想';
 
   @override
   String get shellGetStarted => '开始';
@@ -28080,7 +28080,7 @@ class L10nZh extends L10n {
   String get shellHideActivityStrip => '活动条';
 
   @override
-  String get shellHideWhaleTail => '鲸尾';
+  String get shellHideWhaleTail => '金鱼';
 
   @override
   String get shellHideTodoPill => '待办条';
@@ -29028,7 +29028,7 @@ class L10nZh extends L10n {
   String get slimPets => '桌宠';
 
   @override
-  String get slimWhaleIsland => '鲸屿卡片';
+  String get slimWhaleIsland => '金鱼岛卡片';
 
   @override
   String get slimCompanionDetail => '陪你聊天、会记得你的她';
@@ -29210,7 +29210,7 @@ class L10nZh extends L10n {
   String get porchPostcardTranscriptHide => '收起对话';
 
   @override
-  String get porchPostcardIsland => '逛逛 TA 的鲸屿';
+  String get porchPostcardIsland => '逛逛 TA 的金鱼岛';
 
   @override
   String get porchPostcardKeep => '收进手账本';
@@ -29222,7 +29222,7 @@ class L10nZh extends L10n {
   String get porchPostcardReturn => '派她回访';
 
   @override
-  String get porchPostmarkTown => '鲸屿邮局';
+  String get porchPostmarkTown => '金鱼岛邮局';
 
   @override
   String get porchNeighbors => '邻居';
@@ -37751,7 +37751,7 @@ class L10nZh extends L10n {
   String get visitMilestoneFirst => '第一个泡泡，欢迎来海边';
 
   @override
-  String get visitMilestone3 => '连续 3 天，鲸鱼记住你了';
+  String get visitMilestone3 => '连续 3 天，金鱼记住你了';
 
   @override
   String get visitMilestone7 => '整整一周，海边多了张熟面孔';

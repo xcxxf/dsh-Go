@@ -3327,9 +3327,9 @@
   "botsPetChange": "换宠物",
   "botsPetHideHour": "藏起来 1 小时",
   "botsPetSettings": "宠物设置",
-  "botsPetDeepy": "Deepy 小鲸鱼",
-  "botsPetWhaleGirl": "鲸娘",
-  "botsPetPinkFish": "小粉鱼",
+  "botsPet黑金鱼": "黑金鱼 小金鱼",
+  "botsPetWhaleGirl": "黑金鱼",
+  "botsPetPinkFish": "小金鱼",
   "botsPetNone": "不显示",
   "botsPets": "宠物",
   "botsPetSource": "来自 DSH-TUI",
@@ -9091,7 +9091,7 @@
   "harmonyLaunchEmbedded": "应用内启动",
   "harmonyLaunchNodeExited": "引擎已退出",
   "harmonyKwAccent": "颜色,主题色,强调色",
-  "harmonyKwPets": "宠物,小鲸,桌宠,鲸鱼",
+  "harmonyKwPets": "宠物,小鲸,桌宠,金鱼",
   "harmonyKwVoice": "语音识别,麦克风,听写,说话,语音",
   "harmonyBackgroundSubtitleLong": "应用离开屏幕后，正在跑的对话会尽量继续",
   "harmonyBackgroundLocalLong": "支持申请系统长时任务，让对话在后台继续跑（通知栏会有提示）。\n\n若被系统拒绝或收回，对话会暂停，切回 App 后尽量续跑",
@@ -10463,8 +10463,8 @@
   "stargazerEngravedAccount": "镌刻署名",
   "stargazerEngravedDate": "点星纪年",
   "stargazerSwitchAccount": "切换 GitHub 账号",
-  "whaleIslandTitle": "鲸屿 · 3D 盒庭",
-  "whaleIslandNumberedTitle": "第 {serialNo} 号鲸屿",
+  "whaleIslandTitle": "金鱼岛 · 3D 盒庭",
+  "whaleIslandNumberedTitle": "第 {serialNo} 号金鱼岛",
   "@whaleIslandNumberedTitle": {
     "placeholders": {
       "serialNo": {
@@ -10472,8 +10472,8 @@
       }
     }
   },
-  "whaleIslandCardLitPendingSubtitle": "暖灯已亮 · 同步领取你的全球鲸屿编号",
-  "whaleIslandOneTapStarCta": "一键前往点 Star，领取我的专属鲸屿",
+  "whaleIslandCardLitPendingSubtitle": "暖灯已亮 · 同步领取你的全球金鱼岛编号",
+  "whaleIslandOneTapStarCta": "一键前往点 Star，领取我的专属金鱼岛",
   "whaleIslandVerifyNowSignedIn": "已点过 Star？立即核验 @{login}",
   "@whaleIslandVerifyNowSignedIn": {
     "placeholders": {
@@ -10497,16 +10497,16 @@
   "whaleIslandMoodSunset": "落日",
   "whaleIslandMoodMorning": "清晨",
   "whaleIslandCamOverview": "全览",
-  "whaleIslandCamWhale": "小鲸鱼",
+  "whaleIslandCamWhale": "小金鱼",
   "whaleIslandCamPlaque": "铭牌",
-  "whaleIslandSyncNumber": "同步鲸屿编号",
-  "whaleIslandSyncingNumber": "正在领取全球鲸屿编号…",
-  "whaleIslandClaimSyncError": "Star 已核验成功！鲸屿发号服务暂时未连上，可随时轻点「同步鲸屿编号」补领全球顺号。",
-  "whaleIslandClaimUnauthorized": "GitHub 登录态已失效，请重新连接后同步鲸屿编号。",
-  "whaleIslandStageLoading": "正在点亮 3D 鲸屿暖灯…",
-  "whaleIslandStageUnavailable": "3D 鲸屿引擎暂时无法加载，可稍后重试。",
+  "whaleIslandSyncNumber": "同步金鱼岛编号",
+  "whaleIslandSyncingNumber": "正在领取全球金鱼岛编号…",
+  "whaleIslandClaimSyncError": "Star 已核验成功！金鱼岛发号服务暂时未连上，可随时轻点「同步金鱼岛编号」补领全球顺号。",
+  "whaleIslandClaimUnauthorized": "GitHub 登录态已失效，请重新连接后同步金鱼岛编号。",
+  "whaleIslandStageLoading": "正在点亮 3D 金鱼岛暖灯…",
+  "whaleIslandStageUnavailable": "3D 金鱼岛引擎暂时无法加载，可稍后重试。",
   "whaleIslandZeroScopeNote": "零仓库写权限 · 仅核验公开点星状态",
-  "whaleIslandUnlockCelebration": "欢迎回家，第 {serialNo} 号鲸屿的主人",
+  "whaleIslandUnlockCelebration": "欢迎回家，第 {serialNo} 号金鱼岛的主人",
   "@whaleIslandUnlockCelebration": {
     "placeholders": {
       "serialNo": {
@@ -10525,10 +10525,10 @@
       }
     }
   },
-  "whaleIslandSettingsEntryTitle": "鲸屿 · 专属 3D 小屋",
+  "whaleIslandSettingsEntryTitle": "金鱼岛 · 专属 3D 小屋",
   "whaleIslandSettingsEntryUnlit": "点 Star 领取专属编号",
   "whaleIslandEntryValueUnlit": "点 Star 领取",
-  "whaleIslandSettingsEntryLit": "第 {serial} 号鲸屿 · 进入 360° 盒庭",
+  "whaleIslandSettingsEntryLit": "第 {serial} 号金鱼岛 · 进入 360° 盒庭",
   "@whaleIslandSettingsEntryLit": {
     "placeholders": {
       "serial": {
@@ -10540,13 +10540,13 @@
   "whaleIslandStarPromptCardSub": "829,440 种绝版组合 · 专属金属浮雕编号铭牌",
   "whaleIslandStarPromptPreviewBtn": "先逛 3D 小屋",
   "whaleIslandPosterBtn": "卡片",
-  "whaleIslandPosterTitle": "鲸屿卡片",
+  "whaleIslandPosterTitle": "金鱼岛卡片",
   "whaleIslandPosterSave": "保存到相册",
   "whaleIslandPosterShare": "分享卡片",
   "whaleIslandPosterSaved": "已保存到相册",
   "whaleIslandPosterSaveFailed": "保存失败，可改用系统分享",
   "whaleIslandPosterUnlitHint": "点亮 Star，领取你的编号",
-  "whaleIslandCardUnnumbered": "鲸屿 · 待编号",
+  "whaleIslandCardUnnumbered": "金鱼岛 · 待编号",
   "whaleIslandCardPalette": "卡片配色",
   "whaleIslandCardVerseCreamStudio": "午后的光落在画布上，\n什么都不急。",
   "whaleIslandCardVerseMidnightGalaxy": "夜很深的时候，\n星星和灯都还醒着。",
@@ -16546,7 +16546,7 @@
   "searchNeedsWorkshop": "这个版本没有带创意工坊",
   "searchNeedsChat": "打开对话时可用",
   "searchKwTheme": "外观,配色,颜色,主题色,强调色,图标",
-  "searchKwPets": "宠物,小鲸,桌宠,悬浮,鲸鱼",
+  "searchKwPets": "宠物,小鲸,桌宠,悬浮,金鱼",
   "searchKwPerformance": "省电,流畅,卡顿,发热,轻量,完整",
   "searchKwVoice": "语音识别,麦克风,听写,说话,语音,朗读,语音通话,打电话,TTS,声音",
   "searchKwVoiceReading": "朗读,朗读的声音,TTS,音色,海星,暗潮,声音",
@@ -16670,7 +16670,7 @@
   "searchKwUsageStats": "统计,使用统计,匿名,隐私,数据,改进,遥测,分析",
   "searchKwQuickPanel": "左滑,快捷入口,手势,滑动,目录,自定义目录,快捷,常用入口",
   "searchNeedsSlimShown": "已在精简模式里收起",
-  "searchKwSlimMode": "精简,简洁,收起,隐藏,功能太多,臃肿,伙伴,小屋,酒馆,桌宠,宠物,鲸屿,社区,论坛",
+  "searchKwSlimMode": "精简,简洁,收起,隐藏,功能太多,臃肿,伙伴,小屋,酒馆,桌宠,宠物,金鱼岛,社区,论坛",
   "searchKwAgents": "Agent,Claude,Codex,Antigravity,agy,外部 Agent,登录 Agent,权限模式,跳过权限",
   "searchKwAgentChannels": "自定义渠道,第三方渠道,第三方中转,中转站,聚合站,API Key,官方登录,OAuth,本地网关,切换渠道",
   "selfUpdateTransport": "安装路线",
@@ -17217,7 +17217,7 @@
   "shellHideTokenCount": "token 数",
   "shellHideReasoning": "思考过程",
   "shellHideActivityStrip": "活动条",
-  "shellHideWhaleTail": "鲸尾",
+  "shellHideWhaleTail": "金鱼",
   "shellHideTodoPill": "待办条",
   "shellHideGoalBar": "目标条",
   "shellToday": "今天",
@@ -17801,7 +17801,7 @@
     }
   },
   "slimPets": "桌宠",
-  "slimWhaleIsland": "鲸屿卡片",
+  "slimWhaleIsland": "金鱼岛卡片",
   "slimCompanionDetail": "陪你聊天、会记得你的她",
   "slimTavernDetail": "导入角色卡，开始一段故事",
   "slimPetsDetail": "聊天页里陪你干活的小宠物",
@@ -17928,11 +17928,11 @@
     }
   },
   "porchPostcardTranscriptHide": "收起对话",
-  "porchPostcardIsland": "逛逛 TA 的鲸屿",
+  "porchPostcardIsland": "逛逛 TA 的金鱼岛",
   "porchPostcardKeep": "收进手账本",
   "porchPostcardKept": "已在手账本里",
   "porchPostcardReturn": "派她回访",
-  "porchPostmarkTown": "鲸屿邮局",
+  "porchPostmarkTown": "金鱼岛邮局",
   "porchNeighbors": "邻居",
   "porchNeighborsEmpty": "还没有邻居。把结契码发给朋友，扫一下就是邻居了。",
   "porchPair": "结契新邻居",
@@ -24106,7 +24106,7 @@
     }
   },
   "visitMilestoneFirst": "第一个泡泡，欢迎来海边",
-  "visitMilestone3": "连续 3 天，鲸鱼记住你了",
+  "visitMilestone3": "连续 3 天，金鱼记住你了",
   "visitMilestone7": "整整一周，海边多了张熟面孔",
   "visitMilestone14": "两周没断，浪都认得你了",
   "visitMilestone30": "连续 30 天，攒满一个月的泡泡",

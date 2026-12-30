@@ -255,10 +255,7 @@ class SettingsController extends Notifier<AppSettings> {
     final scale = prefs?.get(_chatTextScaleKey);
     state = AppSettings(
       apiKey: creds.apiKey,
-      themeMode: switch (prefs?.getString(_themeKey)) {
-        'light' => ThemeMode.light,
-        _ => ThemeMode.dark,
-      },
+      themeMode: ThemeMode.values.asNameMap()[prefs?.getString(_themeKey)] ?? ThemeMode.dark,
       autoStartLocal: prefs?.getBool(_autoStartKey) ?? ref.read(performanceDefaultsProvider).autoStartLocal,
       autoStartLocalExplicit: explicitAutoStart,
       autoApproveCommands: prefs?.getBool(_autoApproveKey) ?? false,

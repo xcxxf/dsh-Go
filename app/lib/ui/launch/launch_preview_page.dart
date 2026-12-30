@@ -20,14 +20,14 @@ Future<void> showLaunchPreview(BuildContext context, {CustomLaunch? custom, Laun
   final dpr = MediaQuery.devicePixelRatioOf(context);
   final snapshot =
       await LaunchSnapshot.fromMap(await (channel ?? const LaunchChannel()).snapshot()) ??
-      // No native side: the page and the wordmark, no icon.
+      // No native side: the black page and the goldfish splash, no icon.
       LaunchSnapshot(
         sdk: 35,
         systemSplash: false,
         iconPx: (160 * dpr).round(),
-        background: LaunchColors.mistTop,
-        backgroundBottom: LaunchColors.mistBottom,
-        dark: false,
+        background: LaunchColors.nightTop,
+        backgroundBottom: LaunchColors.nightBottom,
+        dark: true,
       );
   final controller = LaunchController(
     snapshot: LaunchSnapshot(
@@ -60,8 +60,8 @@ class LaunchPreviewPage extends StatefulWidget {
 
   final LaunchController controller;
 
-  /// The app being "ready": after the whale (4.3 s, whale_motion.dart) and a moment at rest.
-  static const rest = Duration(milliseconds: 4800);
+  /// The app being "ready": after the goldfish splash (2.6 s) and a moment at rest.
+  static const rest = Duration(milliseconds: 3100);
 
   /// A custom picture plays its whole round, then this beat at rest.
   static const afterRound = Duration(milliseconds: 500);

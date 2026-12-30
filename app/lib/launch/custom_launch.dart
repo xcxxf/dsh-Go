@@ -305,16 +305,17 @@ class CustomLaunch {
 }
 
 /// The Android launch window's colours (res/values{,-night}/colors.xml `launch_background_*`)
-/// and the wordmark's ink on them. Fixed like the window itself: a palette or theme chosen in
-/// the app doesn't reach the system's launch window. test/launch/launch_colors_test.dart reads
-/// colors.xml to keep them equal.
+/// and the wordmark's ink on them. 万心's window is black in both system modes, so the cold
+/// start and the black-goldfish splash meet on the same darkness. Fixed like the window itself:
+/// a palette or theme chosen in the app doesn't reach the system's launch window.
+/// test/launch/launch_colors_test.dart reads colors.xml to keep them equal.
 abstract final class LaunchColors {
-  static const mistTop = Color(0xFFEBF1FE);
-  static const mistBottom = Color(0xFFF6F7FC);
-  static const nightTop = Color(0xFF1D222C);
-  static const nightBottom = Color(0xFF1B1C23);
+  static const mistTop = Color(0xFF050505);
+  static const mistBottom = Color(0xFF0B0B0D);
+  static const nightTop = Color(0xFF050505);
+  static const nightBottom = Color(0xFF0B0B0D);
 
   /// The wordmark: the default palette's main text on each.
-  static const ink = Color(0xFF1E232E);
-  static const paper = Color(0xFFE6E9F0);
+  static const ink = Color(0xFF1F1B14);
+  static const paper = Color(0xFFF5F0E6);
 }

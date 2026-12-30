@@ -19,16 +19,13 @@ import '../../state/android_features.dart';
 import '../../state/connection_state.dart' show activeConnectionProvider;
 import '../../state/hosts_state.dart' show activeHostProvider;
 import '../../state/plugins_state.dart';
-import '../../state/slim_mode_state.dart';
 import '../common/feature_tile.dart';
 import '../agents/team_page.dart';
 import '../hive/hive_front.dart';
 import '../hive/hive_page.dart';
 import '../bots/bots_page.dart';
-import '../community/community_page.dart';
 import '../cordis/cordis_page.dart';
 import '../files/files_page.dart';
-import '../forum/forum_home_page.dart';
 import '../phone/phone_control_screen.dart';
 import '../phone/system_actions_page.dart';
 import '../plugins/native/native_taps.dart' show openNativeCanvas;
@@ -161,10 +158,6 @@ class FeatureSection {
 }
 
 String _session(String? id) => id ?? '';
-
-/// 社区, with the forum card at its top opening the forum's home.
-Widget communityPage() =>
-    Builder(builder: (context) => CommunityPage(onOpenForum: () => Navigator.of(context).push(ForumHomePage.route())));
 
 /// Back to the chat, where the composer does the rest (`@`, the mic).
 void _backToChat(BuildContext context, WidgetRef ref, String? _) =>
@@ -356,39 +349,6 @@ final featureSections = <FeatureSection>[
       web: const DshWebTarget(pluginItem: ['语音输入', 'Voice input']),
     ),
   ]),
-  FeatureSection.localized((l10n) => l10n.catalogCommunitySharingSection, [
-    FeatureItem.localized(
-      id: 'forum',
-      title: (l10n) => l10n.catalogForum,
-      summary: (l10n) => l10n.catalogForumSummary,
-      icon: AppIcons.forum,
-      native: (_) => const ForumHomePage(),
-    ),
-    FeatureItem.localized(
-      id: 'community',
-      title: (l10n) => l10n.catalogCommunity,
-      summary: (l10n) => l10n.catalogCommunitySummary,
-      icon: AppIcons.community,
-      tile: FeatureKind.community,
-      native: (_) => communityPage(),
-    ),
-    FeatureItem.localized(
-      id: 'ds-bot',
-      title: (_) => 'DS Bot',
-      summary: (l10n) => l10n.catalogBotSummary,
-      icon: AppIcons.bot,
-      requiresDsh: true,
-      native: (_) => const BotsPage(),
-    ),
-    FeatureItem.localized(
-      id: 'share-profile',
-      title: (l10n) => l10n.catalogShareProfile,
-      summary: (l10n) => l10n.catalogShareProfileSummary,
-      icon: AppIcons.shareConfig,
-      requiresDsh: true,
-      action: (context, ref, _) => showShareProfileSheet(context),
-    ),
-  ]),
   FeatureSection.localized((l10n) => l10n.catalogToolsSection, [
     FeatureItem.localized(
       id: 'search',
@@ -419,6 +379,22 @@ final featureSections = <FeatureSection>[
       icon: AppIcons.webApp,
       requiresDsh: true,
       web: const DshWebTarget(),
+    ),
+    FeatureItem.localized(
+      id: 'ds-bot',
+      title: (_) => 'DS Bot',
+      summary: (l10n) => l10n.catalogBotSummary,
+      icon: AppIcons.bot,
+      requiresDsh: true,
+      native: (_) => const BotsPage(),
+    ),
+    FeatureItem.localized(
+      id: 'share-profile',
+      title: (l10n) => l10n.catalogShareProfile,
+      summary: (l10n) => l10n.catalogShareProfileSummary,
+      icon: AppIcons.shareConfig,
+      requiresDsh: true,
+      action: (context, ref, _) => showShareProfileSheet(context),
     ),
   ]),
   // The same pages as in 设置 (one home, one name), for people who look
@@ -489,26 +465,6 @@ final _sectionsWithoutAndroid = <FeatureSection>[
 /// The section the host's plugin panels join.
 String get pluginFeatureSection => appL10n.catalogPlugins;
 
-/// What 精简模式's 社区 takes out of 全部功能.
-const _communityItems = {'forum', 'community'};
-
-/// [sections] without the forum and the groups.
-List<FeatureSection> _withoutCommunity(List<FeatureSection> sections) => [
-  for (final section in sections)
-    if (section.items.any((item) => _communityItems.contains(item.id)))
-      FeatureSection.localized(
-        section.titleIn,
-        [
-          for (final item in section.items)
-            if (!_communityItems.contains(item.id)) item,
-        ],
-        note: section.note,
-        id: section.id,
-      )
-    else
-      section,
-];
-
 /// Whether DSH-only entries in 全部功能 should be shown and probed.
 ///
 /// False on hosts without DSH (`hasDsh == false`) or while an external agent is
@@ -540,20 +496,17 @@ List<FeatureSection> _withoutDsh(List<FeatureSection> sections) => [
 ];
 
 /// 全部功能's sections, with an entry per plugin panel the host has (`main`)
-/// at the end of 插件, and without 社区 when 精简模式 put it away. Exactly
-/// [featureSections] without either (on Android).
+/// at the end of 插件. Exactly [featureSections] without either (on Android).
 final featureSectionsProvider = Provider.autoDispose<List<FeatureSection>>((ref) {
   final base = ref.watch(androidSystemFeaturesProvider) ? featureSections : _sectionsWithoutAndroid;
-  final community = ref.watch(slimModeProvider.select((s) => s.shows(SlimFeature.community)));
-  final sections = community ? base : _withoutCommunity(base);
-  if (!ref.watch(dshFeaturesAvailableProvider)) return _withoutDsh(sections);
+  if (!ref.watch(dshFeaturesAvailableProvider)) return _withoutDsh(base);
   final plan = ref.watch(seatPlanProvider(const SeatRequest(slot: Slots.main, placement: SeatPlacement.page)));
   final items = plan.visible;
   final canvases = [
     for (final c in ref.watch(nativeCanvasesProvider('dsh')))
       if (c.placement.contains(DshGoPanel.features)) c,
   ];
-  if (items.isEmpty && canvases.isEmpty) return sections;
+  if (items.isEmpty && canvases.isEmpty) return base;
   final bundles = ref.watch(installedPluginsProvider.select((s) => s.value));
   final inventory = ref.watch(seatInventoryProvider);
   final panels = [
@@ -569,7 +522,7 @@ final featureSectionsProvider = Provider.autoDispose<List<FeatureSection>>((ref)
       pluginCanvasFeature(canvas, owner: ref.watch(nativePluginTitleProvider(canvas.package))),
   ];
   return [
-    for (final section in sections)
+    for (final section in base)
       section.items.any((item) => item.id == 'plugins')
           ? FeatureSection.localized(
               (l10n) => l10n.catalogPlugins,

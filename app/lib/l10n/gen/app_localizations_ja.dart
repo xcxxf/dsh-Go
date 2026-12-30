@@ -5366,7 +5366,7 @@ class L10nJa extends L10n {
   String get botsPetSettings => 'ペット設定';
 
   @override
-  String get botsPetDeepy => 'Deepy';
+  String get botsPet黑金鱼 => '黑金鱼';
 
   @override
   String get botsPetWhaleGirl => 'クジラ娘';

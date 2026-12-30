@@ -18,15 +18,9 @@ import '../workshop/workshop_repository.dart';
 import 'app_info.dart';
 import 'appearance_state.dart';
 
-/// Our own deployment unless the build names another; an empty value builds
-/// without a Workshop. Never an implicit third-party host.
-final workshopOriginProvider = Provider<Uri?>((ref) {
-  const configured = String.fromEnvironment('DSH_WORKSHOP_ORIGIN', defaultValue: 'https://go.chimneys.ai');
-  if (configured.isEmpty) return null;
-  final parsed = Uri.tryParse(configured);
-  if (parsed == null) workshopInvalid('workshop_untrusted_origin');
-  return workshopOrigin(parsed);
-});
+/// 万心 does not ship the DSH Go 创意工坊: without an origin every Workshop
+/// entry and network path stays off.
+final workshopOriginProvider = Provider<Uri?>((ref) => null);
 
 /// Tests replace the existing storage/network seams, without loading a page.
 final workshopDirectoryProvider = Provider<Future<Directory> Function()>(

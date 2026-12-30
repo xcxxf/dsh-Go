@@ -18,12 +18,12 @@ import '../../../ui_config/ui_config.dart' show UiHideItem, uiHiddenProvider;
 import '../../common/fluid_bits.dart';
 import '../../common/text_shimmer.dart';
 import '../../pets/pet_perch.dart';
+import '../../shell/brand_mark.dart';
 import '../../theme/theme.dart';
 import '../activity_copy.dart';
 import '../dock/dock_pill.dart';
 import '../run_info.dart';
 import 'live_clock.dart';
-import 'whale_tail.dart';
 
 /// 生成中,输入条正上方的一颗玻璃胶囊:鲸尾(游速 = 出字速度)+ 此刻在做
 /// 什么 + 一句自述或趣味文案 + 本轮用时,有待办时右端是进度。点一下看本轮
@@ -228,20 +228,20 @@ class ActivityStrip extends StatefulWidget {
 
   final RunActivity activity;
 
-  /// 鲸尾档位:0 等你,1–4 见 [SpeedGauge](见 [WhaleTail])。
+  /// 活动档位:0 等你,1–4 见 [SpeedGauge]。
   final int speedLevel;
 
   /// 长按时读一次当前估算速度。
   final double Function()? tokensPerSecond;
   final VoidCallback? onTap;
 
-  /// 鲸尾颜色;缺省是 DeepSeek 蓝(深色模式提亮),等你时是警示色。
+  /// 旧版鲸尾的着色参数;品牌图形现在是黑金鱼,保留字段兼容调用方。
   final Color? whaleColor;
 
   /// 右端的待办进度;聊天页上方有待办条时关掉,免得说两遍。
   final bool todoProgress;
 
-  /// 左端的鲸尾。宠物站在胶囊上或 `ui.json` 隐藏时收起(位置一起收掉,左右内边距相等)。
+  /// 左端的品牌图形。宠物站在胶囊上或 `ui.json` 隐藏时收起(位置一起收掉,左右内边距相等)。
   final bool whale;
 
   /// Whether long-press stats include token speed (`ui.json` `hide: ["tokenCount"]`).
@@ -281,8 +281,6 @@ class _ActivityStripState extends State<ActivityStrip> {
     final theme = Theme.of(context);
     final dsh = DshColors.of(context);
     final a = widget.activity;
-    final whale = widget.whaleColor ?? (a.waiting ? dsh.warning : whaleColorFor(theme.brightness));
-
     final glass = GlassSurface(
       tier: GlassTier.chrome,
       stadium: true,
@@ -312,9 +310,9 @@ class _ActivityStripState extends State<ActivityStrip> {
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            // 自己一层:鲸尾每帧在动,不连累玻璃里的其余内容重绘。
+                            // 自己一层:图形与其它内容分开重绘。
                             RepaintBoundary(
-                              child: WhaleTail(level: widget.speedLevel, color: whale, height: 20),
+                              child: const BrandMark(size: 20),
                             ),
                             const SizedBox(width: 6),
                           ],

@@ -167,9 +167,6 @@ flutter:
           weight: 700
 
   assets:
-    # The Mac's menu bar icon (tooling/desktop/make-macos-icons.py).
-    - path: assets/brand/menu_bar.png
-      platforms: [macos]
     - assets/brand/goldfish.png
     - assets/brand/goldfish_icon.png
     - assets/brand/goldfish_splash.png
@@ -202,6 +199,14 @@ flutter:
     # The star prompt's whale girl (lib/ui/star/star_prompt_dialog.dart), 576px WebP.
     # The official connectors' marks (lib/ui/plugins/official_connectors.dart), from DSH's own catalog.
     - assets/connectors/
+    - assets/islands/
+    - assets/skills/dsh-go-ui/
+    - assets/skills/dsh-go-plugin/
+    - assets/skills/dsh-go-guide/
+    - assets/skills/dsh-go-support/
+    - assets/skills/dsh-go-visual/
+    - assets/skills/companion-adapt/
+    - assets/skills/pet-theme/
     # External agents' marks (lib/ui/chat/agent/agent_mark.dart), from lobe-icons (MIT).
     - assets/agents/
     # 声音与触感 (lib/feel/feel.dart), made by tool/make_feel_sounds.py.

@@ -1,6 +1,5 @@
-// First-launch & post-upgrade anti-piracy notice: lists the only official
-// download channels (GitHub repository and go.chimneys.ai) alongside the
-// author's own profiles, and warns against third-party downloads or repacks.
+// First-launch & post-upgrade anti-piracy notice: lists 万心's own source and
+// download repository, and warns against third-party downloads or repacks.
 
 import 'dart:async';
 
@@ -58,14 +57,6 @@ class OfficialChannelsPage extends ConsumerWidget {
                 subtitle: AppInfo.officialRepoHost,
                 url: AppInfo.officialRepoUrl,
               ),
-              _channelTile(
-                context,
-                ref,
-                key: 'official-channel-website',
-                title: l10n.shellOfficialWebsite,
-                subtitle: AppInfo.officialWebsiteHost,
-                url: AppInfo.officialWebsiteUrl,
-              ),
             ],
           ),
         ),
@@ -73,7 +64,7 @@ class OfficialChannelsPage extends ConsumerWidget {
         const Spacer(flex: 2),
         const SizedBox(height: 20),
         FadeSlideIn(
-          index: 3,
+          index: 2,
           child: FilledButton(
             key: const ValueKey('official-channels-continue'),
             onPressed: onContinue,

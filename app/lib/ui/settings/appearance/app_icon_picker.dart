@@ -238,10 +238,25 @@ class AppIconPreview extends StatelessWidget {
   final List<double>? mask;
 
   @override
-  Widget build(BuildContext context) => CustomPaint(
-    size: Size.square(size),
-    painter: _IconPainter(icon, mask, Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.08)),
+  Widget build(BuildContext context) => ClipPath(
+    clipper: _IconMaskClipper(mask),
+    child: Image.asset(
+      'assets/brand/goldfish_icon.png',
+      width: size,
+      height: size,
+      fit: BoxFit.cover,
+      semanticLabel: '万心',
+    ),
   );
+}
+
+class _IconMaskClipper extends CustomClipper<Path> {
+  const _IconMaskClipper(this.mask);
+  final List<double>? mask;
+  @override
+  Path getClip(Size size) => launcherMaskPath(mask, size.width);
+  @override
+  bool shouldReclip(_IconMaskClipper old) => old.mask != mask;
 }
 
 class _IconPainter extends CustomPainter {

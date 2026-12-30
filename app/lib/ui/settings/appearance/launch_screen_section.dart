@@ -370,25 +370,13 @@ class _DefaultMiniState extends State<_DefaultMini> {
   @override
   Widget build(BuildContext context) {
     final dark = MediaQuery.platformBrightnessOf(context) == Brightness.dark;
-    if (_scene?.dark != dark) {
-      _scene?.dispose();
-      _scene = WhaleScene(dark: dark, text: Theme.of(context).textTheme.bodyMedium);
-    }
     return _Screen(
       child: ColoredBox(
         color: dark ? LaunchColors.nightTop : LaunchColors.mistTop,
-        child: LayoutBuilder(
-          builder: (context, constraints) => CustomPaint(
-            size: constraints.biggest,
-            painter: WhalePainter(
-              scene: _scene!,
-              cover: Rect.fromCenter(
-                center: constraints.biggest.center(Offset.zero),
-                width: LaunchMotion.iconSize,
-                height: LaunchMotion.iconSize,
-              ),
-              progress: const AlwaysStoppedAnimation(1),
-            ),
+        child: Center(
+          child: SizedBox.square(
+            dimension: LaunchMotion.iconSize,
+            child: Image.asset('assets/brand/goldfish_splash.png', fit: BoxFit.contain),
           ),
         ),
       ),

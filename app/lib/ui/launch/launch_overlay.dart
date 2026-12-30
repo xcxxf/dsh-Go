@@ -1,7 +1,7 @@
 // 启动画面: the layer over the whole app at a cold start (lib/launch/launch_state.dart has the
-// story). Its first frame is the system's launch picture redrawn pixel for pixel; then a small
-// whale leaps out of the water and becomes the mark (lib/launch/whale_motion.dart), or the user's
-// own launch screen fades in and plays once. Once that has played and the app is usable, the whole
+// story). Its first frame is the system's launch picture redrawn pixel for pixel; then the 万心
+// black-goldfish splash (`assets/brand/goldfish_splash.png`) settles in, or the user's own
+// launch screen fades in and plays once. Once that has played and the app is usable, the whole
 // layer fades away; a tap ends it at any moment.
 
 import 'dart:async';
@@ -18,12 +18,10 @@ import '../../launch/custom_launch.dart';
 import '../../launch/launch_media.dart';
 import '../../launch/launch_motion.dart';
 import '../../launch/launch_state.dart';
-import '../../launch/whale_motion.dart';
 import '../../runtime/runtime_bridge.dart';
 import '../../runtime/runtime_state.dart';
 import '../../state/app_info.dart';
 import '../theme/theme.dart';
-import 'whale_painter.dart';
 
 /// Where the launch screen goes: over everything in the app (MaterialApp.builder), for as long
 /// as [LaunchController.active] has one. Always in the tree, so the app under it keeps its place.
@@ -144,22 +142,24 @@ class LaunchOverlay extends StatefulWidget {
   /// The layer's tap target (a tap skips the launch screen).
   static const skipKey = ValueKey('launch-skip');
 
-  /// The default motion's canvas (lib/ui/launch/whale_painter.dart).
-  static const whaleKey = ValueKey('launch-whale');
+  /// The default motion's black-goldfish splash.
+  static const splashKey = ValueKey('launch-goldfish');
+
+  /// Old name of [splashKey], kept while the retired whale tests still compile.
+  static const whaleKey = splashKey;
 
   @override
   State<LaunchOverlay> createState() => _LaunchOverlayState();
 }
 
 class _LaunchOverlayState extends State<LaunchOverlay> with TickerProviderStateMixin {
-  late final AnimationController _play = AnimationController(vsync: this, duration: WhaleMotion.total);
+  late final AnimationController _play = AnimationController(vsync: this, duration: LaunchMotion.defaultMotion);
   late final AnimationController _custom = AnimationController(vsync: this, duration: LaunchMotion.customIn);
   late final AnimationController _leave = AnimationController(vsync: this, duration: LaunchMotion.leave);
   late final Animation<double> _shown = ReverseAnimation(CurvedAnimation(parent: _leave, curve: AppMotion.std));
   late final Animation<double> _customShown = CurvedAnimation(parent: _custom, curve: AppMotion.std);
   bool _mediaPlaying = false;
   bool _hushed = false;
-  WhaleScene? _whale;
 
   LaunchController get _c => widget.controller;
 
@@ -191,7 +191,6 @@ class _LaunchOverlayState extends State<LaunchOverlay> with TickerProviderStateM
     _play.dispose();
     _custom.dispose();
     _leave.dispose();
-    _whale?.dispose();
     super.dispose();
   }
 
@@ -215,8 +214,8 @@ class _LaunchOverlayState extends State<LaunchOverlay> with TickerProviderStateM
           _startCustom();
         } else if (!_reduced && !_play.isAnimating && _play.value == 0) {
           unawaited(_play.forward().then((_) => _c.motionDone()));
-          // Felt and heard on the whale's timeline (whale_motion.dart), once: a layer remounted
-          // mid-motion plays the picture again, not the haptic and sound.
+          // Felt and heard with the splash, once: a layer remounted mid-motion plays the picture
+          // again, not the haptic and sound.
           if (!_c.launchFelt) {
             _c.launchFelt = true;
             unawaited(Feel.launch());
@@ -260,8 +259,8 @@ class _LaunchOverlayState extends State<LaunchOverlay> with TickerProviderStateM
         },
       );
       unawaited(_custom.forward());
-      // No launch haptic or sound: both are timed to the whale's splashes and landing, which a
-      // picture of the person's own doesn't have; a clip brings its own sound.
+      // No launch haptic or sound: they belong to the default splash, which a picture of the
+      // person's own doesn't have; a clip brings its own sound.
     }
   }
 
@@ -286,10 +285,14 @@ class _LaunchOverlayState extends State<LaunchOverlay> with TickerProviderStateM
     final leaving = _c.phase == LaunchPhase.leaving;
     final cover = _c.phase == LaunchPhase.cover;
     final custom = _c.custom;
+    // The launch window is fixed by the OS; pick ink from the page it actually drew.
+    final launchInk = ThemeData.estimateBrightnessForColor(snapshot.background) == Brightness.dark
+        ? DshPalette.ivory
+        : DshPalette.ink;
     // The default motion, once the system has handed over: our black goldfish.
     // Before it, with 减少动画, or under the user's own picture: the system's
     // icon, still.
-    final whale = !cover && !_c.showsCustom && !reduced;
+    final splash = !cover && !_c.showsCustom && !reduced;
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: dshSystemOverlay(snapshot.dark ? Brightness.dark : Brightness.light),
       child: IgnorePointer(
@@ -312,18 +315,57 @@ class _LaunchOverlayState extends State<LaunchOverlay> with TickerProviderStateM
                     fit: StackFit.expand,
                     children: [
                       LaunchBackground(snapshot: snapshot),
-                      if (whale)
+                      if (splash)
+                        AnimatedBuilder(
+                          animation: _play,
+                          builder: (context, child) => Opacity(
+                            // The system's icon hands over to the fish in the first quarter,
+                            // so the picture never pops in on an empty page.
+                            opacity: 1 - (_play.value * 3).clamp(0.0, 1.0),
+                            child: child,
+                          ),
+                          child: LaunchMark(
+                            snapshot: snapshot,
+                            icon: square,
+                            iconOpacity: _c.systemIcon ? 1 : 0,
+                          ),
+                        ),
+                      if (splash)
                         RepaintBoundary(
+                          key: LaunchOverlay.splashKey,
                           child: Center(
-                            child: FadeTransition(
-                              opacity: _play,
-                              child: SizedBox.square(
-                                dimension: math.min(media.size.width, media.size.height) * 0.6,
-                                child: Image.asset(
-                                  'assets/brand/goldfish_splash.png',
-                                  fit: BoxFit.contain,
-                                  semanticLabel: AppInfo.name,
-                                ),
+                            child: AnimatedBuilder(
+                              animation: _play,
+                              builder: (context, child) {
+                                final t = (_play.value * 3).clamp(0.0, 1.0);
+                                return Opacity(
+                                  opacity: t,
+                                  child: Transform.scale(
+                                    scale: 0.94 + 0.06 * Curves.easeOut.transform(t),
+                                    child: child,
+                                  ),
+                                );
+                              },
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  SizedBox.square(
+                                    dimension: math.min(media.size.width, media.size.height) * 0.6,
+                                    child: Image.asset(
+                                      'assets/brand/goldfish_splash.png',
+                                      fit: BoxFit.contain,
+                                      excludeFromSemantics: true,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 4),
+                                  Text(
+                                    AppInfo.name,
+                                    style: AppType.wordmark(
+                                      size: 22,
+                                      color: launchInk,
+                                    ),
+                                  ),
+                                ],
                               ),
                             ),
                           ),

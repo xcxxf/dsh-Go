@@ -9847,22 +9847,22 @@ abstract class L10n {
   /// **'宠物设置'**
   String get botsPetSettings;
 
-  /// No description provided for @botsPetDeepy.
+  /// No description provided for @botsPet黑金鱼.
   ///
   /// In zh, this message translates to:
-  /// **'Deepy 小鲸鱼'**
-  String get botsPetDeepy;
+  /// **'黑金鱼 小金鱼'**
+  String get botsPet黑金鱼;
 
   /// No description provided for @botsPetWhaleGirl.
   ///
   /// In zh, this message translates to:
-  /// **'鲸娘'**
+  /// **'黑金鱼'**
   String get botsPetWhaleGirl;
 
   /// No description provided for @botsPetPinkFish.
   ///
   /// In zh, this message translates to:
-  /// **'小粉鱼'**
+  /// **'小金鱼'**
   String get botsPetPinkFish;
 
   /// No description provided for @botsPetNone.
@@ -27632,7 +27632,7 @@ abstract class L10n {
   /// No description provided for @harmonyKwPets.
   ///
   /// In zh, this message translates to:
-  /// **'宠物,小鲸,桌宠,鲸鱼'**
+  /// **'宠物,小鲸,桌宠,金鱼'**
   String get harmonyKwPets;
 
   /// No description provided for @harmonyKwVoice.
@@ -30584,25 +30584,25 @@ abstract class L10n {
   /// No description provided for @whaleIslandTitle.
   ///
   /// In zh, this message translates to:
-  /// **'鲸屿 · 3D 盒庭'**
+  /// **'金鱼岛 · 3D 盒庭'**
   String get whaleIslandTitle;
 
   /// No description provided for @whaleIslandNumberedTitle.
   ///
   /// In zh, this message translates to:
-  /// **'第 {serialNo} 号鲸屿'**
+  /// **'第 {serialNo} 号金鱼岛'**
   String whaleIslandNumberedTitle(int serialNo);
 
   /// No description provided for @whaleIslandCardLitPendingSubtitle.
   ///
   /// In zh, this message translates to:
-  /// **'暖灯已亮 · 同步领取你的全球鲸屿编号'**
+  /// **'暖灯已亮 · 同步领取你的全球金鱼岛编号'**
   String get whaleIslandCardLitPendingSubtitle;
 
   /// No description provided for @whaleIslandOneTapStarCta.
   ///
   /// In zh, this message translates to:
-  /// **'一键前往点 Star，领取我的专属鲸屿'**
+  /// **'一键前往点 Star，领取我的专属金鱼岛'**
   String get whaleIslandOneTapStarCta;
 
   /// No description provided for @whaleIslandVerifyNowSignedIn.
@@ -30662,7 +30662,7 @@ abstract class L10n {
   /// No description provided for @whaleIslandCamWhale.
   ///
   /// In zh, this message translates to:
-  /// **'小鲸鱼'**
+  /// **'小金鱼'**
   String get whaleIslandCamWhale;
 
   /// No description provided for @whaleIslandCamPlaque.
@@ -30674,37 +30674,37 @@ abstract class L10n {
   /// No description provided for @whaleIslandSyncNumber.
   ///
   /// In zh, this message translates to:
-  /// **'同步鲸屿编号'**
+  /// **'同步金鱼岛编号'**
   String get whaleIslandSyncNumber;
 
   /// No description provided for @whaleIslandSyncingNumber.
   ///
   /// In zh, this message translates to:
-  /// **'正在领取全球鲸屿编号…'**
+  /// **'正在领取全球金鱼岛编号…'**
   String get whaleIslandSyncingNumber;
 
   /// No description provided for @whaleIslandClaimSyncError.
   ///
   /// In zh, this message translates to:
-  /// **'Star 已核验成功！鲸屿发号服务暂时未连上，可随时轻点「同步鲸屿编号」补领全球顺号。'**
+  /// **'Star 已核验成功！金鱼岛发号服务暂时未连上，可随时轻点「同步金鱼岛编号」补领全球顺号。'**
   String get whaleIslandClaimSyncError;
 
   /// No description provided for @whaleIslandClaimUnauthorized.
   ///
   /// In zh, this message translates to:
-  /// **'GitHub 登录态已失效，请重新连接后同步鲸屿编号。'**
+  /// **'GitHub 登录态已失效，请重新连接后同步金鱼岛编号。'**
   String get whaleIslandClaimUnauthorized;
 
   /// No description provided for @whaleIslandStageLoading.
   ///
   /// In zh, this message translates to:
-  /// **'正在点亮 3D 鲸屿暖灯…'**
+  /// **'正在点亮 3D 金鱼岛暖灯…'**
   String get whaleIslandStageLoading;
 
   /// No description provided for @whaleIslandStageUnavailable.
   ///
   /// In zh, this message translates to:
-  /// **'3D 鲸屿引擎暂时无法加载，可稍后重试。'**
+  /// **'3D 金鱼岛引擎暂时无法加载，可稍后重试。'**
   String get whaleIslandStageUnavailable;
 
   /// No description provided for @whaleIslandZeroScopeNote.
@@ -30716,7 +30716,7 @@ abstract class L10n {
   /// No description provided for @whaleIslandUnlockCelebration.
   ///
   /// In zh, this message translates to:
-  /// **'欢迎回家，第 {serialNo} 号鲸屿的主人'**
+  /// **'欢迎回家，第 {serialNo} 号金鱼岛的主人'**
   String whaleIslandUnlockCelebration(int serialNo);
 
   /// No description provided for @whaleIslandStatsScarcity.
@@ -30728,7 +30728,7 @@ abstract class L10n {
   /// No description provided for @whaleIslandSettingsEntryTitle.
   ///
   /// In zh, this message translates to:
-  /// **'鲸屿 · 专属 3D 小屋'**
+  /// **'金鱼岛 · 专属 3D 小屋'**
   String get whaleIslandSettingsEntryTitle;
 
   /// No description provided for @whaleIslandSettingsEntryUnlit.
@@ -30746,7 +30746,7 @@ abstract class L10n {
   /// No description provided for @whaleIslandSettingsEntryLit.
   ///
   /// In zh, this message translates to:
-  /// **'第 {serial} 号鲸屿 · 进入 360° 盒庭'**
+  /// **'第 {serial} 号金鱼岛 · 进入 360° 盒庭'**
   String whaleIslandSettingsEntryLit(int serial);
 
   /// No description provided for @whaleIslandStarPromptCardTitle.
@@ -30776,7 +30776,7 @@ abstract class L10n {
   /// No description provided for @whaleIslandPosterTitle.
   ///
   /// In zh, this message translates to:
-  /// **'鲸屿卡片'**
+  /// **'金鱼岛卡片'**
   String get whaleIslandPosterTitle;
 
   /// No description provided for @whaleIslandPosterSave.
@@ -30812,7 +30812,7 @@ abstract class L10n {
   /// No description provided for @whaleIslandCardUnnumbered.
   ///
   /// In zh, this message translates to:
-  /// **'鲸屿 · 待编号'**
+  /// **'金鱼岛 · 待编号'**
   String get whaleIslandCardUnnumbered;
 
   /// No description provided for @whaleIslandCardPalette.
@@ -49178,7 +49178,7 @@ abstract class L10n {
   /// No description provided for @searchKwPets.
   ///
   /// In zh, this message translates to:
-  /// **'宠物,小鲸,桌宠,悬浮,鲸鱼'**
+  /// **'宠物,小鲸,桌宠,悬浮,金鱼'**
   String get searchKwPets;
 
   /// No description provided for @searchKwPerformance.
@@ -49880,7 +49880,7 @@ abstract class L10n {
   /// No description provided for @searchKwSlimMode.
   ///
   /// In zh, this message translates to:
-  /// **'精简,简洁,收起,隐藏,功能太多,臃肿,伙伴,小屋,酒馆,桌宠,宠物,鲸屿,社区,论坛'**
+  /// **'精简,简洁,收起,隐藏,功能太多,臃肿,伙伴,小屋,酒馆,桌宠,宠物,金鱼岛,社区,论坛'**
   String get searchKwSlimMode;
 
   /// No description provided for @searchKwAgents.
@@ -50666,7 +50666,7 @@ abstract class L10n {
   /// No description provided for @shellWelcomeMessage.
   ///
   /// In zh, this message translates to:
-  /// **'把 DeepSeek 智能体\n装进口袋'**
+  /// **'黑金相伴\n万心所想'**
   String get shellWelcomeMessage;
 
   /// No description provided for @shellGetStarted.
@@ -51374,7 +51374,7 @@ abstract class L10n {
   /// No description provided for @shellHideWhaleTail.
   ///
   /// In zh, this message translates to:
-  /// **'鲸尾'**
+  /// **'金鱼'**
   String get shellHideWhaleTail;
 
   /// No description provided for @shellHideTodoPill.
@@ -53114,7 +53114,7 @@ abstract class L10n {
   /// No description provided for @slimWhaleIsland.
   ///
   /// In zh, this message translates to:
-  /// **'鲸屿卡片'**
+  /// **'金鱼岛卡片'**
   String get slimWhaleIsland;
 
   /// No description provided for @slimCompanionDetail.
@@ -53432,7 +53432,7 @@ abstract class L10n {
   /// No description provided for @porchPostcardIsland.
   ///
   /// In zh, this message translates to:
-  /// **'逛逛 TA 的鲸屿'**
+  /// **'逛逛 TA 的金鱼岛'**
   String get porchPostcardIsland;
 
   /// No description provided for @porchPostcardKeep.
@@ -53456,7 +53456,7 @@ abstract class L10n {
   /// No description provided for @porchPostmarkTown.
   ///
   /// In zh, this message translates to:
-  /// **'鲸屿邮局'**
+  /// **'金鱼岛邮局'**
   String get porchPostmarkTown;
 
   /// No description provided for @porchNeighbors.
@@ -68590,7 +68590,7 @@ abstract class L10n {
   /// No description provided for @visitMilestone3.
   ///
   /// In zh, this message translates to:
-  /// **'连续 3 天，鲸鱼记住你了'**
+  /// **'连续 3 天，金鱼记住你了'**
   String get visitMilestone3;
 
   /// No description provided for @visitMilestone7.

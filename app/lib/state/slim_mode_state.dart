@@ -49,7 +49,9 @@ class SlimModeState {
   final Set<SlimFeature> hidden;
   final bool loaded;
 
-  bool get on => hidden.isNotEmpty;
+  /// 精简模式 is on only when something this build still offers is put away;
+  /// the brand-hidden features alone don't make it look switched on.
+  bool get on => hidden.any((feature) => !brandHiddenSlimFeatures.contains(feature));
 
   bool shows(SlimFeature feature) => !brandHiddenSlimFeatures.contains(feature) && !hidden.contains(feature);
 

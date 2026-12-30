@@ -446,8 +446,8 @@
   "stargazerEngravedAccount": "镌刻署名",
   "stargazerEngravedDate": "点星纪年",
   "stargazerSwitchAccount": "切换 GitHub 账号",
-  "whaleIslandTitle": "鲸屿 · 3D 盒庭",
-  "whaleIslandNumberedTitle": "第 {serialNo} 号鲸屿",
+  "whaleIslandTitle": "金鱼岛 · 3D 盒庭",
+  "whaleIslandNumberedTitle": "第 {serialNo} 号金鱼岛",
   "@whaleIslandNumberedTitle": {
     "placeholders": {
       "serialNo": {
@@ -455,8 +455,8 @@
       }
     }
   },
-  "whaleIslandCardLitPendingSubtitle": "暖灯已亮 · 同步领取你的全球鲸屿编号",
-  "whaleIslandOneTapStarCta": "一键前往点 Star，领取我的专属鲸屿",
+  "whaleIslandCardLitPendingSubtitle": "暖灯已亮 · 同步领取你的全球金鱼岛编号",
+  "whaleIslandOneTapStarCta": "一键前往点 Star，领取我的专属金鱼岛",
   "whaleIslandVerifyNowSignedIn": "已点过 Star？立即核验 @{login}",
   "@whaleIslandVerifyNowSignedIn": {
     "placeholders": {
@@ -480,16 +480,16 @@
   "whaleIslandMoodSunset": "落日",
   "whaleIslandMoodMorning": "清晨",
   "whaleIslandCamOverview": "全览",
-  "whaleIslandCamWhale": "小鲸鱼",
+  "whaleIslandCamWhale": "小金鱼",
   "whaleIslandCamPlaque": "铭牌",
-  "whaleIslandSyncNumber": "同步鲸屿编号",
-  "whaleIslandSyncingNumber": "正在领取全球鲸屿编号…",
-  "whaleIslandClaimSyncError": "Star 已核验成功！鲸屿发号服务暂时未连上，可随时轻点「同步鲸屿编号」补领全球顺号。",
-  "whaleIslandClaimUnauthorized": "GitHub 登录态已失效，请重新连接后同步鲸屿编号。",
-  "whaleIslandStageLoading": "正在点亮 3D 鲸屿暖灯…",
-  "whaleIslandStageUnavailable": "3D 鲸屿引擎暂时无法加载，可稍后重试。",
+  "whaleIslandSyncNumber": "同步金鱼岛编号",
+  "whaleIslandSyncingNumber": "正在领取全球金鱼岛编号…",
+  "whaleIslandClaimSyncError": "Star 已核验成功！金鱼岛发号服务暂时未连上，可随时轻点「同步金鱼岛编号」补领全球顺号。",
+  "whaleIslandClaimUnauthorized": "GitHub 登录态已失效，请重新连接后同步金鱼岛编号。",
+  "whaleIslandStageLoading": "正在点亮 3D 金鱼岛暖灯…",
+  "whaleIslandStageUnavailable": "3D 金鱼岛引擎暂时无法加载，可稍后重试。",
   "whaleIslandZeroScopeNote": "零仓库写权限 · 仅核验公开点星状态",
-  "whaleIslandUnlockCelebration": "欢迎回家，第 {serialNo} 号鲸屿的主人",
+  "whaleIslandUnlockCelebration": "欢迎回家，第 {serialNo} 号金鱼岛的主人",
   "@whaleIslandUnlockCelebration": {
     "placeholders": {
       "serialNo": {
@@ -508,10 +508,10 @@
       }
     }
   },
-  "whaleIslandSettingsEntryTitle": "鲸屿 · 专属 3D 小屋",
+  "whaleIslandSettingsEntryTitle": "金鱼岛 · 专属 3D 小屋",
   "whaleIslandSettingsEntryUnlit": "点 Star 领取专属编号",
   "whaleIslandEntryValueUnlit": "点 Star 领取",
-  "whaleIslandSettingsEntryLit": "第 {serial} 号鲸屿 · 进入 360° 盒庭",
+  "whaleIslandSettingsEntryLit": "第 {serial} 号金鱼岛 · 进入 360° 盒庭",
   "@whaleIslandSettingsEntryLit": {
     "placeholders": {
       "serial": {
@@ -523,13 +523,13 @@
   "whaleIslandStarPromptCardSub": "829,440 种绝版组合 · 专属金属浮雕编号铭牌",
   "whaleIslandStarPromptPreviewBtn": "先逛 3D 小屋",
   "whaleIslandPosterBtn": "卡片",
-  "whaleIslandPosterTitle": "鲸屿卡片",
+  "whaleIslandPosterTitle": "金鱼岛卡片",
   "whaleIslandPosterSave": "保存到相册",
   "whaleIslandPosterShare": "分享卡片",
   "whaleIslandPosterSaved": "已保存到相册",
   "whaleIslandPosterSaveFailed": "保存失败，可改用系统分享",
   "whaleIslandPosterUnlitHint": "点亮 Star，领取你的编号",
-  "whaleIslandCardUnnumbered": "鲸屿 · 待编号",
+  "whaleIslandCardUnnumbered": "金鱼岛 · 待编号",
   "whaleIslandCardPalette": "卡片配色",
   "whaleIslandCardVerseCreamStudio": "午后的光落在画布上，\n什么都不急。",
   "whaleIslandCardVerseMidnightGalaxy": "夜很深的时候，\n星星和灯都还醒着。",

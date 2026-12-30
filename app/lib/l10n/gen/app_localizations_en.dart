@@ -5591,7 +5591,7 @@ class L10nEn extends L10n {
   String get botsPetSettings => 'Pet settings';
 
   @override
-  String get botsPetDeepy => 'Deepy';
+  String get botsPet黑金鱼 => '黑金鱼';
 
   @override
   String get botsPetWhaleGirl => 'Whale girl';
@@ -29012,7 +29012,7 @@ class L10nEn extends L10n {
   String get shellEngineLogs => 'Engine logs';
 
   @override
-  String get shellWelcomeMessage => 'The DeepSeek agent,\nin your pocket';
+  String get shellWelcomeMessage => 'Wanxin, a black-gold fish\nby your side';
 
   @override
   String get shellGetStarted => 'Start';
@@ -29446,7 +29446,7 @@ class L10nEn extends L10n {
   String get shellHideActivityStrip => 'Activity strip';
 
   @override
-  String get shellHideWhaleTail => 'Whale tail';
+  String get shellHideWhaleTail => 'Goldfish';
 
   @override
   String get shellHideTodoPill => 'To-do bar';
