@@ -51,8 +51,9 @@ class DesktopWindow with WindowListener, TrayListener, WidgetsBindingObserver im
   static const _maximizedKey = 'desktop.window_maximized';
   static const _runner = runnerChannel;
 
-  /// The menu bar icon on a Mac: a template image, which macOS colours itself.
-  static const menuBarIcon = 'assets/brand/menu_bar.png';
+  /// The menu bar icon on a Mac: 万心's black-goldfish silhouette as a
+  /// template image, which macOS colours itself.
+  static const menuBarIcon = 'assets/brand/goldfish.png';
 
   /// Asset path under `data/flutter_assets/` passed to `tray_manager`.
   @visibleForTesting

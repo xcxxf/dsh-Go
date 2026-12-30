@@ -11,6 +11,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../feel/feel.dart';
 import '../../l10n/l10n.dart';
 import '../../state/android_features.dart';
+import '../../usage/usage_net.dart' show UsageBuild;
 import '../../usage/usage_stats.dart';
 import '../settings/settings_widgets.dart';
 import '../theme/theme.dart';
@@ -34,13 +35,14 @@ class _UsageNoticeRowState extends ConsumerState<UsageNoticeRow> {
   @override
   void initState() {
     super.initState();
-    unawaited(ref.read(usageStatsProvider.notifier).markNoticed());
+    if (UsageBuild.active) unawaited(ref.read(usageStatsProvider.notifier).markNoticed());
   }
 
   void _set(bool on) => unawaited(ref.read(usageStatsProvider.notifier).setEnabled(on));
 
   @override
   Widget build(BuildContext context) {
+    if (!UsageBuild.active) return const SizedBox.shrink();
     // Nothing goes out on HarmonyOS yet, so there is nothing to agree to.
     if (ref.watch(operatingSystemProvider) == 'ohos') return const SizedBox.shrink();
     final l10n = context.l10n;

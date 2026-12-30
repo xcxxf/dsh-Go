@@ -610,13 +610,6 @@ final _pages = <SettingsPageMeta>[
     keywords: (l) => l.searchKwPrivacy,
     links: const ['privacy'],
   ),
-  SettingsPageMeta(
-    SettingsPageId.sharedLinks,
-    title: (l) => l.remoteHostedMyLinks,
-    parent: SettingsPageId.privacy,
-    keywords: (l) => l.searchKwSharedLinks,
-    links: const ['shared-links'],
-  ),
   // 主机
   SettingsPageMeta(
     SettingsPageId.engine,
@@ -1450,7 +1443,6 @@ final _rows = <SettingSpot>[
   Spots.notifyLive,
   Spots.notifySystem,
   Spots.shareConfig,
-  Spots.usageStats,
   Spots.chatLogUpload,
   Spots.autoStart,
   Spots.autoSafe,
@@ -1470,7 +1462,5 @@ final _rows = <SettingSpot>[
   Spots.parallelCalls,
   Spots.commandTimeout,
   Spots.version,
-  Spots.updateCheck,
-  Spots.updateAuto,
   Spots.licenses,
 ];

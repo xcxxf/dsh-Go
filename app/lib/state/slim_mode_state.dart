@@ -126,13 +126,6 @@ class SlimModeController extends Notifier<SlimModeState> {
     ref.invalidate(companionSocialProvider);
   }
 
-  /// Her room shown again: a porch that stayed open meanwhile catches up on
-  /// the syncs it skipped. One that was closed starts on its own when opened.
-  void _companionBack() {
-    if (ref.exists(companionSocialProvider)) {
-      unawaited(ref.read(companionSocialProvider.notifier).sync().catchError((Object _) {}));
-    }
-  }
 }
 
 final slimModeProvider = NotifierProvider<SlimModeController, SlimModeState>(SlimModeController.new);

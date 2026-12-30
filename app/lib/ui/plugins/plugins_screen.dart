@@ -277,7 +277,7 @@ class _NotConnected extends StatelessWidget {
     return EmptyView(
       icon: AppIcons.disconnected,
       title: l10n.commonEngineUnreachable,
-      message: l10n.pluginsOfflineDescription,
+      message: l10n.pluginsConnectToManage,
       padding: EdgeInsets.fromLTRB(32, 24, 32, 8),
     );
   }

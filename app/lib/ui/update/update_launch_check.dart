@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../state/notify_state.dart' show launchNoticeShownProvider;
+import '../../state/app_info.dart';
 import '../../state/update_state.dart';
 import 'update_sheet.dart';
 
@@ -44,6 +45,7 @@ class _UpdateLaunchCheckState extends ConsumerState<UpdateLaunchCheck> {
       (WidgetsBinding.instance.lifecycleState ?? AppLifecycleState.resumed) == AppLifecycleState.resumed;
 
   Future<void> _onResume() async {
+    if (!AppInfo.updatesEnabled) return;
     // A resume during startup leaves the delayed check to the launch timer.
     final launchPending = _timer.isActive;
     await ref.read(appUpdateProvider.notifier).onAppResumed();
@@ -51,7 +53,7 @@ class _UpdateLaunchCheckState extends ConsumerState<UpdateLaunchCheck> {
   }
 
   Future<void> _run() async {
-    if (!mounted || !_foreground || _running) return;
+    if (!AppInfo.updatesEnabled || !mounted || !_foreground || _running) return;
     // Share the check and the presentation across launch and resume triggers.
     _running = true;
     try {

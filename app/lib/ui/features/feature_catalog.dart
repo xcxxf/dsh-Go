@@ -302,7 +302,7 @@ final featureSections = <FeatureSection>[
     FeatureItem.localized(
       id: 'plugins',
       title: (l10n) => l10n.catalogPlugins,
-      summary: (l10n) => l10n.catalogPluginsSummary,
+      summary: (l10n) => '${l10n.commonInstalled} · ${l10n.pluginsImportLocal}',
       icon: AppIcons.plugin,
       tile: FeatureKind.plugins,
       requiresDsh: true,

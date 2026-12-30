@@ -544,11 +544,14 @@ class MarketCatalog {
   ];
 }
 
+/// 万心 does not ship the DSH Go plugin market: both catalogs stay empty, so
+/// no screen asks go.chimneys.ai, dl.chimneys.ai or the community mirrors.
+MarketCatalog _marketOffline() => MarketCatalog(
+  MarketIndex(url: Uri.parse('https://github.com/xcxxf/dsh-Go'), title: LocalizedText.plain('万心')),
+);
+
 /// Fetched once per app session (backed by disk cache); `ref.invalidate` reloads.
-final marketCatalogProvider = FutureProvider<MarketCatalog>((ref) {
-  final source = ref.watch(communityMarketSourceProvider);
-  return ref.watch(communityMarketFetcherProvider)(source);
-}, retry: (_, _) => null);
+final marketCatalogProvider = FutureProvider<MarketCatalog>((_) async => _marketOffline(), retry: (_, _) => null);
 
 // ── Official index ───────────────────────────────────────────────────────────
 
@@ -688,7 +691,7 @@ final marketFileFetcherProvider = Provider<MarketFileFetcher>((ref) => fetchMark
 /// [fetchOfficialMarket]); the chat's 生成 entry reads it too (the media
 /// plugin it offers).
 final officialMarketProvider = FutureProvider<MarketCatalog>(
-  (ref) => ref.watch(officialMarketFetcherProvider)(),
+  (_) async => _marketOffline(),
   retry: (_, _) => null,
 );
 
