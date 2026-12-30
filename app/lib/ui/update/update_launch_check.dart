@@ -3,16 +3,15 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../state/notify_state.dart' show launchNoticeShownProvider;
 import '../../state/app_info.dart';
+import '../../state/notify_state.dart' show launchNoticeShownProvider;
 import '../../state/update_state.dart';
 import 'update_sheet.dart';
 
 /// Mounted once in the home shell; draws nothing.
 ///
-/// Checks for updates after the engine's launch delay and on later resumes,
-/// subject to the controller's automatic-check throttle. On resume it first
-/// lets the controller continue any pending install flow.
+/// Would check for updates after the engine's launch delay and on later
+/// resumes; 万心 has `AppInfo.updatesEnabled` off, so this does nothing.
 class UpdateLaunchCheck extends ConsumerStatefulWidget {
   const UpdateLaunchCheck({super.key, this.delay = const Duration(seconds: 6)});
 

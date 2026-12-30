@@ -233,6 +233,7 @@
 
         <service
             android:name=".companion.CompanionAssistantService"
+            android:enabled="false"
             android:exported="true"
             android:label="@string/companion_assistant_label"
             android:permission="android.permission.BIND_VOICE_INTERACTION">
@@ -243,10 +244,12 @@
         </service>
         <service
             android:name=".companion.CompanionAssistantSessionService"
+            android:enabled="false"
             android:exported="true"
             android:permission="android.permission.BIND_VOICE_INTERACTION" />
         <service
             android:name=".companion.CompanionAssistantRecognitionService"
+            android:enabled="false"
             android:exported="true"
             android:permission="android.permission.RECORD_AUDIO">
             <intent-filter>
@@ -289,6 +292,7 @@
         <!-- Same cached Flutter engine; explicit default-off companion residency. -->
         <service
             android:name=".companion.CompanionAlwaysOnService"
+            android:enabled="false"
             android:exported="false"
             android:stopWithTask="false"
             android:foregroundServiceType="specialUse">
@@ -392,6 +396,7 @@
         <!-- 伙伴小屋 on the home screen (companion/CompanionWidget.kt). -->
         <receiver
             android:name=".companion.CompanionWidgetProvider"
+            android:enabled="false"
             android:exported="false"
             android:label="@string/companion_widget_label">
             <intent-filter>
@@ -407,11 +412,14 @@
         <!-- Only this private native process opens Android SQLite for the existing
              companion database. The Flutter process keeps its bundled SQLite. -->
         <receiver android:name=".companion.CompanionReminderReceiver"
+            android:enabled="false"
             android:exported="false" android:process=":companion_reminder" />
         <service android:name=".companion.CompanionReminderJob"
+            android:enabled="false"
             android:permission="android.permission.BIND_JOB_SERVICE"
             android:exported="true" android:process=":companion_reminder" />
         <receiver android:name=".companion.CompanionReminderJob$Receiver"
+            android:enabled="false"
             android:exported="false" android:process=":companion_reminder">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />

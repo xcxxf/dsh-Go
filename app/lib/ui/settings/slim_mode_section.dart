@@ -61,7 +61,6 @@ class SlimModeSection extends ConsumerWidget {
     return SettingsSection(
       title: l10n.slimTitle,
       spot: Spots.slimMode,
-      footer: Text(l10n.slimFooter),
       children: [
         for (final feature in SlimFeature.values)
           if (!brandHiddenSlimFeatures.contains(feature))

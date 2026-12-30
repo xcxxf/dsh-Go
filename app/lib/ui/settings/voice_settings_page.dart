@@ -153,7 +153,6 @@ class _VoiceSettingsPageState extends ConsumerState<VoiceSettingsPage> {
       children: [
         SettingsSection(
           title: l10n.speechReadSection,
-          footer: Text(l10n.speechReadFooter),
           children: [
             SettingsTile(
               key: const ValueKey('speech-voice'),

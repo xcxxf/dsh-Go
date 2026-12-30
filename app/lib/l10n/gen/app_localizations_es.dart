@@ -5669,7 +5669,7 @@ class L10nEs extends L10n {
   String get botsPetSettings => 'Ajustes de mascota';
 
   @override
-  String get botsPet黑金鱼 => '黑金鱼';
+  String get botsPetBlackGoldfish => '黑金鱼';
 
   @override
   String get botsPetWhaleGirl => 'Chica ballena';
