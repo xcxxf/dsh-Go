@@ -17,11 +17,11 @@ abstract final class AppInfo {
 
   /// The app's name as the phone shows it: launcher, Recents, notifications, system
   /// settings, the licence page. Matches `android:label` in AndroidManifest.xml.
-  static const name = 'DSH Go';
+  static const name = '万心';
 
   /// The in-app wordmark: the drawer's lockup, the welcome page and the brand mark's
   /// spoken label.
-  static const wordmark = 'DSH';
+  static const wordmark = 'WX';
 
   /// Required wording: the app is built on DSH but is not an official DeepSeek product.
   /// Shown on the About and licence pages.
@@ -30,14 +30,17 @@ abstract final class AppInfo {
   /// The line under the brand mark (welcome page, 关于 dsh-go).
   static String get slogan => appL10n.appSlogan;
 
-  /// The only official download channels for DSH Go.
+  /// 万心自有构建：不检查上游 万心 更新（由自有渠道发布）。
+  static const updatesEnabled = false;
+
+  /// 自有仓库（fork）与发布渠道。
   static const officialRepo = updateRepo;
   static const officialRepoHost = 'github.com/$officialRepo';
   static const officialRepoUrl = 'https://github.com/$officialRepo';
-  static const officialWebsiteHost = 'go.chimneys.ai';
-  static const officialWebsiteUrl = updateMirrorOrigin;
+  static const officialWebsiteHost = 'github.com/xcxxf/dsh-Go';
+  static const officialWebsiteUrl = officialRepoUrl;
 
-  /// The original DSH Go author and their personal profiles, not project pages.
+  /// The original 万心 author and their personal profiles, not project pages.
   static const author = 'ccch1mneyyy';
   static const authorWebsiteHost = 'chimneys.ai';
   static const authorWebsiteUrl = 'https://chimneys.ai';

@@ -7,6 +7,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../../feel/feel.dart';
 import '../../l10n/l10n.dart';
+import '../../state/app_info.dart' show AppInfo;
 import '../../state/root_state.dart' show localRootUnlockedProvider;
 import '../../state/star_prompt.dart' show starPromptGateProvider, starPromptProvider;
 import '../../state/update_state.dart';
@@ -34,6 +35,11 @@ Future<void> showUpdateSheet(BuildContext context) =>
 /// Looks for an update on request (设置 → 关于): opens the sheet when there is
 /// one, otherwise says so in a snack bar.
 Future<void> checkForUpdates(BuildContext context, WidgetRef ref) async {
+  if (!AppInfo.updatesEnabled) {
+    final messenger = ScaffoldMessenger.maybeOf(context);
+    messenger?.showSnackBar(SnackBar(content: Text(context.l10n.updateCheckUnavailable)));
+    return;
+  }
   final controller = ref.read(appUpdateProvider.notifier);
   await controller.ready;
   if (!context.mounted) return;
@@ -266,7 +272,7 @@ class _UpdateSheetState extends ConsumerState<UpdateSheet> {
                               children: [
                                 Flexible(
                                   child: Text(
-                                    update.desktopInstaller ? 'DSH Go ${latest.version.name}' : 'DSH ${latest.version.name}',
+                                    update.desktopInstaller ? '万心 ${latest.version.name}' : 'DSH ${latest.version.name}',
                                     style: theme.textTheme.titleLarge,
                                     overflow: TextOverflow.ellipsis,
                                   ),

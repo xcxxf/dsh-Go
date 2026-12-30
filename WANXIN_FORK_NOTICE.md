@@ -1,0 +1,10 @@
+# 万心（Wanxin）— DSH Go fork 说明
+
+本仓库是 [ccch1mneyyy/dsh-go](https://github.com/ccch1mneyyy/dsh-go) 的修改版，用于构建「万心」Android 测试包。
+
+- 上游：https://github.com/ccch1mneyyy/dsh-go （AGPL-3.0）
+- 本 fork：https://github.com/xcxxf/dsh-Go ，分支 `main`
+- 修改：新增/预装 `wanxin-research`、`wanxin-selfcheck` 两个本地插件；修复上游构建漂移（proot 5.1.107.106、仓库内 proot COPYING）；应用 ID 改为 `com.siyuan.wanxin`，名称/图标/主要界面文案改为「万心」；关闭应用内上游更新检查；签名构建通过 GitHub Actions secrets 注入。
+- 许可：AGPL-3.0。修改版源码随仓库公开；分发 APK 时须同时提供对应源码与 AGPL 许可文本。
+- 品牌素材：上游 DSH Go 的鲸鱼/Deepy/鲸娘等品牌素材、插件市场/分享服务等仍在清理中；当前 `4.0.0-wanxin.x` 仅用于内部测试，不对外发布。
+- 上游作者与社区：ccch1mneyyy 及 DSH Go 贡献者；DeepSeek Harness 引擎版权归其作者所有。

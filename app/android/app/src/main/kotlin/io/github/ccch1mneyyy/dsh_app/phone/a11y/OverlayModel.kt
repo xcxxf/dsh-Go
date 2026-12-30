@@ -123,7 +123,7 @@ internal data class IslandSteps(val across: Leg, val down: Leg) {
 
 /**
  * The header's keys, left to right: the same in the capsule and the card. 暂停 (held a second:
- * 停止) and 回到 DSH Go at the right end.
+ * 停止) and 回到 万心 at the right end.
  */
 internal enum class Slot { MARK, LINE, PAUSE, BACK }
 

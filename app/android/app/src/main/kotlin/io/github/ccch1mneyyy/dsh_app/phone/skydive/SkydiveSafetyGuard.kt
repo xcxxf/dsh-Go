@@ -60,7 +60,7 @@ class SkydiveSafetyGuard(
         if (isOwnPackage(pkg) && !allowOwnApp && !policies.unlocks.ownApp) {
             return Verdict.Block(
                 rule = RULE_OWN_APP,
-                reason = "DSH Go 自身受保护。停止后可在「操控权限」中允许操作 DSH Go，再重新开始。",
+                reason = "万心 自身受保护。停止后可在「操控权限」中允许操作 万心，再重新开始。",
                 packageName = pkg,
             )
         }
