@@ -70,39 +70,6 @@ class OfficialChannelsPage extends ConsumerWidget {
           ),
         ),
         const SizedBox(height: 16),
-        FadeSlideIn(
-          index: 2,
-          child: SettingsSection(
-            margin: EdgeInsets.zero,
-            title: l10n.shellOfficialAuthorSection(AppInfo.author),
-            children: [
-              _channelTile(
-                context,
-                ref,
-                key: 'official-channel-bilibili',
-                title: l10n.hubAboutBilibili,
-                subtitle: AppInfo.authorBilibiliName,
-                url: AppInfo.authorBilibiliUrl,
-              ),
-              _channelTile(
-                context,
-                ref,
-                key: 'official-channel-x',
-                title: l10n.hubAboutX,
-                subtitle: AppInfo.authorXHandle,
-                url: AppInfo.authorXUrl,
-              ),
-              _channelTile(
-                context,
-                ref,
-                key: 'official-channel-author-github',
-                title: l10n.hubAboutGithub,
-                subtitle: '@${AppInfo.author}',
-                url: AppInfo.authorGithubUrl,
-              ),
-            ],
-          ),
-        ),
         const Spacer(flex: 2),
         const SizedBox(height: 20),
         FadeSlideIn(

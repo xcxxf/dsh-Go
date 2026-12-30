@@ -35,8 +35,15 @@ enum SlimFeature {
   community,
 }
 
+/// 万心自有品牌：这些 DSH Go 专属功能永久隐藏，不在精简模式里重新开放。
+const brandHiddenSlimFeatures = {
+  SlimFeature.companion,
+  SlimFeature.whaleIsland,
+  SlimFeature.community,
+};
+
 class SlimModeState {
-  const SlimModeState({this.hidden = const {}, this.loaded = false});
+  const SlimModeState({this.hidden = brandHiddenSlimFeatures, this.loaded = false});
 
   /// Put away. Empty: 精简模式 is off and everything shows.
   final Set<SlimFeature> hidden;
@@ -44,7 +51,7 @@ class SlimModeState {
 
   bool get on => hidden.isNotEmpty;
 
-  bool shows(SlimFeature feature) => !hidden.contains(feature);
+  bool shows(SlimFeature feature) => !brandHiddenSlimFeatures.contains(feature) && !hidden.contains(feature);
 
   /// 工作 always; 伙伴 and 酒馆 while they show.
   bool showsMode(AppMode mode) => switch (mode) {
@@ -74,13 +81,14 @@ class SlimModeController extends Notifier<SlimModeState> {
   }
 
   Future<void> _load() async {
-    var hidden = const <SlimFeature>{};
+    var hidden = brandHiddenSlimFeatures;
     try {
       final prefs = await SharedPreferences.getInstance();
       final names = SlimFeature.values.asNameMap();
-      hidden = {for (final name in prefs.getStringList(key) ?? const <String>[]) ?names[name]};
+      final stored = {for (final name in prefs.getStringList(key) ?? const <String>[]) ?names[name]};
+      hidden = {...brandHiddenSlimFeatures, ...stored};
     } catch (_) {
-      // No preferences backend (tests) or an unreadable store: everything shows.
+      // No preferences backend (tests) or an unreadable store: keep the brand defaults.
     }
     // A choice made while reading back wins over the stored value.
     if (ref.mounted && !state.loaded) state = SlimModeState(hidden: hidden, loaded: true);
@@ -88,11 +96,12 @@ class SlimModeController extends Notifier<SlimModeState> {
 
   /// Puts [hidden] away and brings back everything else.
   Future<void> set(Set<SlimFeature> hidden) async {
-    final away = hidden.difference(state.hidden);
-    final back = state.hidden.difference(hidden);
-    state = SlimModeState(hidden: Set.unmodifiable(hidden), loaded: true);
+    final wanted = {...hidden, ...brandHiddenSlimFeatures};
+    final away = wanted.difference(state.hidden);
+    final back = state.hidden.difference(wanted);
+    state = SlimModeState(hidden: Set.unmodifiable(wanted), loaded: true);
     if (away.contains(SlimFeature.companion)) _companionAway();
-    if (back.contains(SlimFeature.companion)) _companionBack();
+    // companion 永久隐藏，不再恢复。
     try {
       final prefs = await SharedPreferences.getInstance();
       await prefs.setStringList(key, [

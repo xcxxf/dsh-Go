@@ -123,7 +123,31 @@ class AppAccent {
 
   // ══ 预设 ══════════════════════════════════════════════════════════════
 
-  /// 默认:雾蓝。DeepSeek 色相,低彩度。
+  /// 默认:曜金。黑底上提亮的万心金,浅色里压成可承载白字的深金。
+  /// 中性色直接用 [NeutralTones.defaults] 的黑与象牙,不再染蓝。
+  static const gold = AppAccent(
+    id: 'gold',
+    _label: '曜金',
+    seed: Color(0xFF8A6420),
+    pressed: Color(0xFF75531A),
+    container: Color(0xFFF2E3BE),
+    onContainer: Color(0xFF4A350D),
+    bubble: Color(0xFFEFE4C9),
+    glow: Color(0xFFE3C27E),
+    seedDark: Color(0xFFF0C766),
+    pressedDark: Color(0xFFD9A441),
+    onSeedDark: Color(0xFF171207),
+    containerDark: Color(0xFF3A2D10),
+    onContainerDark: Color(0xFFF5E2B5),
+    bubbleDark: Color(0xFF2A2416),
+    glowDark: Color(0xFF6B5220),
+    tintHue: NeutralTones.baseHue,
+    tintChroma: 1,
+    haze: Color(0xFFE7C98A),
+    hazeDark: Color(0xFF4A3A1C),
+  );
+
+  /// 雾蓝:DeepSeek 色相,低彩度。保留为可选预设。
   static const mist = AppAccent(
     id: 'mist',
     seed: Color(0xFF4B67B4),
@@ -139,7 +163,7 @@ class AppAccent {
     onContainerDark: Color(0xFFD8E1F6),
     bubbleDark: Color(0xFF293144),
     glowDark: Color(0xFF51679D),
-    tintHue: NeutralTones.baseHue,
+    tintHue: 266,
     tintChroma: 1,
     haze: Color(0xFFD5CBEB),
     hazeDark: Color(0xFF514765),
@@ -259,18 +283,18 @@ class AppAccent {
     hazeDark: Color(0xFF4A4D52),
   );
 
-  /// 设置页里的顺序。
-  static const presets = [mist, daiqing, dusk, turquoise, amber, graphite];
+  /// 设置页里的顺序。曜金是万心默认。
+  static const presets = [gold, mist, daiqing, dusk, turquoise, amber, graphite];
 
   static const customId = 'custom';
   static const wallpaperId = 'wallpaper';
 
-  /// 按 [id] 取预设;未知 / 缺失回退雾蓝(向前兼容旧值)。
+  /// 按 [id] 取预设;未知 / 缺失回退曜金(向前兼容旧值)。
   static AppAccent preset(String? id) {
     for (final p in presets) {
       if (p.id == id) return p;
     }
-    return mist;
+    return gold;
   }
 
   /// 由 [ThemePack] 构造配色:支持细粒度主色、气泡色、光晕与中性色相覆盖。

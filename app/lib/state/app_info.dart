@@ -21,14 +21,14 @@ abstract final class AppInfo {
 
   /// The in-app wordmark: the drawer's lockup, the welcome page and the brand mark's
   /// spoken label.
-  static const wordmark = 'WX';
+  static const wordmark = '万心';
 
   /// Required wording: the app is built on DSH but is not an official DeepSeek product.
   /// Shown on the About and licence pages.
   static String get disclaimer => appL10n.stateAppDisclaimer;
 
   /// The line under the brand mark (welcome page, 关于 dsh-go).
-  static String get slogan => appL10n.appSlogan;
+  static const slogan = '黑金为伴，万心所想';
 
   /// 万心自有构建：不检查上游 万心 更新（由自有渠道发布）。
   static const updatesEnabled = false;

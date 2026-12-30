@@ -17,7 +17,7 @@ import 'read_list_epoch.dart';
 class AppSettings {
   const AppSettings({
     this.apiKey = '',
-    this.themeMode = ThemeMode.system,
+    this.themeMode = ThemeMode.dark,
     this.autoStartLocal = true,
     this.autoStartLocalExplicit = true,
     this.autoApproveCommands = false,
@@ -255,10 +255,10 @@ class SettingsController extends Notifier<AppSettings> {
     final scale = prefs?.get(_chatTextScaleKey);
     state = AppSettings(
       apiKey: creds.apiKey,
-      themeMode: ThemeMode.values.firstWhere(
-        (m) => m.name == prefs?.getString(_themeKey),
-        orElse: () => ThemeMode.system,
-      ),
+      themeMode: switch (prefs?.getString(_themeKey)) {
+        'light' => ThemeMode.light,
+        _ => ThemeMode.dark,
+      },
       autoStartLocal: prefs?.getBool(_autoStartKey) ?? ref.read(performanceDefaultsProvider).autoStartLocal,
       autoStartLocalExplicit: explicitAutoStart,
       autoApproveCommands: prefs?.getBool(_autoApproveKey) ?? false,

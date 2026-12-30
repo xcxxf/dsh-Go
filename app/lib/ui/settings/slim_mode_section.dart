@@ -64,6 +64,7 @@ class SlimModeSection extends ConsumerWidget {
       footer: Text(l10n.slimFooter),
       children: [
         for (final feature in SlimFeature.values)
+          if (!brandHiddenSlimFeatures.contains(feature))
           SettingsSwitchTile(
             key: ValueKey('slim-${feature.name}'),
             icon: feature.icon,

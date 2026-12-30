@@ -52,15 +52,6 @@ class _PluginsScreenState extends ConsumerState<PluginsScreen> {
   @override
   void initState() {
     super.initState();
-    if (widget.initialTab == PluginsTab.market) {
-      if (ref.read(marketDisclaimerProvider).value == true) {
-        _tab = PluginsTab.market;
-      } else {
-        WidgetsBinding.instance.addPostFrameCallback((_) {
-          if (mounted) unawaited(_selectTab(PluginsTab.market));
-        });
-      }
-    }
     // A list read earlier (the chat page keeps it) may miss what was added
     // since, in the terminal or by the agent: read it again, quietly.
     if (ref.read(installedPluginsProvider).hasValue) {
@@ -73,9 +64,8 @@ class _PluginsScreenState extends ConsumerState<PluginsScreen> {
   }
 
   Future<void> _selectTab(PluginsTab tab) async {
-    if (tab == PluginsTab.market && ref.read(marketDisclaimerProvider).value != true) {
-      if (!await ref.read(marketDisclaimerProvider.notifier).confirm(context)) return;
-    }
+    // 万心测试版：不再提供 DSH Go 插件市场，只保留已安装/本地插件管理。
+    if (tab == PluginsTab.market) return;
     if (mounted && _tab != tab) setState(() => _tab = tab);
   }
 
@@ -239,7 +229,6 @@ class _PluginsScreenState extends ConsumerState<PluginsScreen> {
             child: SegmentedPill<PluginsTab>(
               segments: [
                 PillSegment(PluginsTab.installed, l10n.commonInstalled),
-                PillSegment(PluginsTab.market, l10n.pluginsMarketTitle),
               ],
               selected: _tab,
               onChanged: (t) => unawaited(_selectTab(t)),
@@ -263,8 +252,8 @@ class _PluginsScreenState extends ConsumerState<PluginsScreen> {
         switch (_tab) {
           PluginsTab.installed when host == null && ref.watch(pluginListViewProvider).value == null =>
             const SliverToBoxAdapter(child: _NotConnected()),
-          PluginsTab.installed => InstalledPluginsSliver(onBrowse: () => unawaited(_selectTab(PluginsTab.market))),
-          PluginsTab.market => const MarketSliver(),
+          PluginsTab.installed => InstalledPluginsSliver(onBrowse: () {}),
+          PluginsTab.market => const SliverToBoxAdapter(child: SizedBox.shrink()),
         },
       ],
     );

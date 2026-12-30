@@ -42,7 +42,6 @@ class AboutPage extends ConsumerWidget {
     return AppPage.list(
       title: l10n.hubAbout,
       children: [
-        const StargazerPlaqueCard(),
         SettingsSection(
           children: [
             SettingsTile(
@@ -50,13 +49,6 @@ class AboutPage extends ConsumerWidget {
               value: Text(version, style: AppType.tabular(theme.textTheme.bodyMedium!)),
             ),
             const AppUpdateTiles(),
-            SettingsTile(
-              key: const ValueKey('settings-star'),
-              spot: Spots.star,
-              onTap: () => unawaited(
-                openStarProject(ProviderScope.containerOf(context, listen: false), ScaffoldMessenger.maybeOf(context)),
-              ),
-            ),
             SettingsTile(
               spot: Spots.licenses,
               onTap: () => showLicensePage(
@@ -69,35 +61,13 @@ class AboutPage extends ConsumerWidget {
             ),
           ],
         ),
-        SettingsSection(
-          title: l10n.hubAboutAuthor,
+        const SettingsSection(
+          title: '万心 · 开源署名',
           children: [
-            const _AuthorKnockTile(),
-            _authorLink(
-              context,
-              ref,
-              'about-author-website',
-              l10n.hubAboutWebsite,
-              AppInfo.authorWebsiteHost,
-              AppInfo.authorWebsiteUrl,
-              onVisited: () => ref.read(easterEggProvider.notifier).markHorizonVisited(),
-            ),
-            _authorLink(
-              context,
-              ref,
-              'about-author-bilibili',
-              l10n.hubAboutBilibili,
-              AppInfo.authorBilibiliName,
-              AppInfo.authorBilibiliUrl,
-            ),
-            _authorLink(context, ref, 'about-author-x', l10n.hubAboutX, AppInfo.authorXHandle, AppInfo.authorXUrl),
-            _authorLink(
-              context,
-              ref,
-              'about-author-github',
-              l10n.hubAboutGithub,
-              '@${AppInfo.author}',
-              AppInfo.authorGithubUrl,
+            SettingsTile(
+              key: ValueKey('about-source-notice'),
+              title: '基于 DSH Go 修改（AGPL-3.0）',
+              subtitle: '上游：github.com/ccch1mneyyy/dsh-go\n本构建：github.com/xcxxf/dsh-Go',
             ),
           ],
         ),

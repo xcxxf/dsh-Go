@@ -286,16 +286,10 @@ class _LaunchOverlayState extends State<LaunchOverlay> with TickerProviderStateM
     final leaving = _c.phase == LaunchPhase.leaving;
     final cover = _c.phase == LaunchPhase.cover;
     final custom = _c.custom;
-    // The default motion, once the system has handed over: the whale. Before it, with 减少动画, or
-    // under the user's own picture: the system's icon, still.
+    // The default motion, once the system has handed over: our black goldfish.
+    // Before it, with 减少动画, or under the user's own picture: the system's
+    // icon, still.
     final whale = !cover && !_c.showsCustom && !reduced;
-    final scene = whale
-        ? (_whale ??= WhaleScene(
-            dark: snapshot.dark,
-            icon: _c.systemIcon ? snapshot.icon : null,
-            text: Theme.of(context).textTheme.bodyMedium,
-          ))
-        : null;
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: dshSystemOverlay(snapshot.dark ? Brightness.dark : Brightness.light),
       child: IgnorePointer(
@@ -318,11 +312,20 @@ class _LaunchOverlayState extends State<LaunchOverlay> with TickerProviderStateM
                     fit: StackFit.expand,
                     children: [
                       LaunchBackground(snapshot: snapshot),
-                      if (scene != null)
+                      if (whale)
                         RepaintBoundary(
-                          child: CustomPaint(
-                            key: LaunchOverlay.whaleKey,
-                            painter: WhalePainter(scene: scene, cover: square, progress: _play),
+                          child: Center(
+                            child: FadeTransition(
+                              opacity: _play,
+                              child: SizedBox.square(
+                                dimension: math.min(media.size.width, media.size.height) * 0.6,
+                                child: Image.asset(
+                                  'assets/brand/goldfish_splash.png',
+                                  fit: BoxFit.contain,
+                                  semanticLabel: AppInfo.name,
+                                ),
+                              ),
+                            ),
                           ),
                         )
                       else

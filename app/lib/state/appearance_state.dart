@@ -32,7 +32,7 @@ enum AccentSource {
 class AppearanceSettings {
   const AppearanceSettings({
     this.source = AccentSource.preset,
-    this.presetId = 'mist',
+    this.presetId = 'gold',
     this.customColor = defaultCustom,
     this.themePackId,
     this.pluginThemeCache,
@@ -101,7 +101,7 @@ class AppearanceController extends Notifier<AppearanceSettings> {
       final source = AccentSource.values.asNameMap()[prefs.getString(_sourceKey)] ?? AccentSource.preset;
       state = AppearanceSettings(
         source: source,
-        presetId: AppAccent.preset(prefs.getString(_presetKey)).id,
+        presetId: AppAccent.preset(prefs.getString(_presetKey) ?? 'gold').id,
         customColor: prefs.getInt(_customKey) ?? AppearanceSettings.defaultCustom,
         themePackId: prefs.getString(_themePackKey),
         pluginThemeCache: prefs.getString(pluginThemeCacheKey),

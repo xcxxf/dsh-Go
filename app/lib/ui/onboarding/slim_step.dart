@@ -76,6 +76,7 @@ class _SlimStepPageState extends ConsumerState<SlimStepPage> {
             margin: EdgeInsets.zero,
             children: [
               for (final feature in SlimFeature.values)
+                if (!brandHiddenSlimFeatures.contains(feature))
                 CheckRow(
                   inkKey: ValueKey('slim-feature-${feature.name}'),
                   checkKey: ValueKey('slim-check-${feature.name}'),

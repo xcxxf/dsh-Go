@@ -318,8 +318,6 @@ class _EmptyInstalled extends StatelessWidget {
       art: const FeatureTile(FeatureKind.plugins, size: FeatureTile.empty),
       title: l10n.pluginsNoThirdParty,
       message: l10n.pluginsPluginsDescription,
-      actionLabel: l10n.pluginsBrowseMarket,
-      onAction: onBrowse,
       padding: const EdgeInsets.fromLTRB(32, 24, 32, 8),
     );
   }
