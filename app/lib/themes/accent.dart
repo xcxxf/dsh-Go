@@ -70,6 +70,7 @@ class AppAccent {
   String get label =>
       _label ??
       switch (id) {
+        'gold' => '曜金',
         'mist' => appL10n.phoneAccentMist,
         'daiqing' => appL10n.phoneAccentDaiqing,
         'dusk' => appL10n.phoneAccentDusk,
@@ -127,7 +128,6 @@ class AppAccent {
   /// 中性色直接用 [NeutralTones.defaults] 的黑与象牙,不再染蓝。
   static const gold = AppAccent(
     id: 'gold',
-    _label: '曜金',
     seed: Color(0xFF8A6420),
     pressed: Color(0xFF75531A),
     container: Color(0xFFF2E3BE),
