@@ -362,7 +362,7 @@ class _DefaultMini extends StatelessWidget {
         child: Center(
           child: SizedBox.square(
             dimension: LaunchMotion.iconSize,
-            child: Image.asset('assets/brand/goldfish_splash.png', fit: BoxFit.contain),
+            child: Image.asset('assets/brand/wanxin_icon.png', fit: BoxFit.contain),
           ),
         ),
       ),

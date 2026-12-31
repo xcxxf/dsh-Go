@@ -145,7 +145,7 @@ class _BrandArrivalState extends State<_BrandArrival> with SingleTickerProviderS
               image: true,
               label: AppInfo.name,
               child: Image.asset(
-                'assets/brand/goldfish_hero.png',
+                'assets/brand/wanxin_icon.png',
                 height: _heroHeight,
                 fit: BoxFit.contain,
                 filterQuality: FilterQuality.high,

@@ -167,6 +167,8 @@ flutter:
           weight: 700
 
   assets:
+    - assets/brand/wanxin_icon.png
+    - assets/brand/wanxin_mark.png
     - assets/brand/goldfish.png
     - assets/brand/goldfish_icon.png
     - assets/brand/goldfish_splash.png

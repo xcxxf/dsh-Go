@@ -28,7 +28,7 @@ abstract final class AppInfo {
   static String get disclaimer => appL10n.stateAppDisclaimer;
 
   /// The line under the brand mark (welcome page, 关于 dsh-go).
-  static const slogan = '黑金为伴，万心所想';
+  static const slogan = '会读心的 AI 助手';
 
   /// 万心自有构建：不检查上游 万心 更新（由自有渠道发布）。
   static const updatesEnabled = false;

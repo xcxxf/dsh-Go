@@ -243,7 +243,7 @@ TextSpan highlightCode(
   String? language,
   Brightness brightness, {
   TextStyle? style,
-  AppAccent accent = AppAccent.gold,
+  AppAccent accent = AppAccent.mist,
   ThemeSyntaxColors? syntax,
 }) {
   final base = style ?? AppType.mono();

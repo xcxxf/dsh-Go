@@ -147,26 +147,26 @@ class AppAccent {
     hazeDark: Color(0xFF4A3A1C),
   );
 
-  /// 雾蓝:DeepSeek 色相,低彩度。保留为可选预设。
+  /// 万心靛蓝：回到旧版万心的蓝紫主色（#6C8CFF / #9A7BFF）。
   static const mist = AppAccent(
     id: 'mist',
-    seed: Color(0xFF4B67B4),
-    pressed: Color(0xFF3D569D),
-    container: Color(0xFFDEE8FF),
-    onContainer: Color(0xFF213262),
-    bubble: Color(0xFFD9E4FD),
-    glow: Color(0xFFABC3FC),
-    seedDark: Color(0xFF97B1F0),
-    pressedDark: Color(0xFF859EDC),
-    onSeedDark: Color(0xFF121C34),
-    containerDark: Color(0xFF2E3C5F),
-    onContainerDark: Color(0xFFD8E1F6),
-    bubbleDark: Color(0xFF293144),
-    glowDark: Color(0xFF51679D),
-    tintHue: 266,
-    tintChroma: 1,
-    haze: Color(0xFFD5CBEB),
-    hazeDark: Color(0xFF514765),
+    seed: Color(0xFF4F6EF7),
+    pressed: Color(0xFF4058D6),
+    container: Color(0xFFDEE5FF),
+    onContainer: Color(0xFF1B2A6B),
+    bubble: Color(0xFFDCE3FF),
+    glow: Color(0xFF9FB2FF),
+    seedDark: Color(0xFF8FA3FF),
+    pressedDark: Color(0xFF6C8CFF),
+    onSeedDark: Color(0xFF0B1020),
+    containerDark: Color(0xFF26325A),
+    onContainerDark: Color(0xFFE3E9FF),
+    bubbleDark: Color(0xFF1E2742),
+    glowDark: Color(0xFF3B4A88),
+    tintHue: 258,
+    tintChroma: 0.65,
+    haze: Color(0xFFD9DFFF),
+    hazeDark: Color(0xFF303A5E),
   );
 
   /// 黛青:墨蓝偏青(238°),比雾蓝沉一档(L 0.47),彩度收到 0.085。
@@ -284,7 +284,7 @@ class AppAccent {
   );
 
   /// 设置页里的顺序。曜金是万心默认。
-  static const presets = [gold, mist, daiqing, dusk, turquoise, amber, graphite];
+  static const presets = [mist, daiqing, dusk, turquoise, amber, graphite];
 
   static const customId = 'custom';
   static const wallpaperId = 'wallpaper';
@@ -294,7 +294,7 @@ class AppAccent {
     for (final p in presets) {
       if (p.id == id) return p;
     }
-    return gold;
+    return mist;
   }
 
   /// 由 [ThemePack] 构造配色:支持细粒度主色、气泡色、光晕与中性色相覆盖。

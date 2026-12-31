@@ -128,7 +128,7 @@ class DshSurfaces extends ThemeExtension<DshSurfaces> {
     required this.sheet,
     required this.card,
     required this.pill,
-    this.accent = AppAccent.gold,
+    this.accent = AppAccent.mist,
     this.blurEnabled = true,
     this.hasWallpaper = false,
     this.wallpaperGuarded = false,

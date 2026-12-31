@@ -352,7 +352,7 @@ class _LaunchOverlayState extends State<LaunchOverlay> with TickerProviderStateM
                                   SizedBox.square(
                                     dimension: math.min(media.size.width, media.size.height) * 0.6,
                                     child: Image.asset(
-                                      'assets/brand/goldfish_splash.png',
+                                      'assets/brand/wanxin_icon.png',
                                       fit: BoxFit.contain,
                                       excludeFromSemantics: true,
                                     ),

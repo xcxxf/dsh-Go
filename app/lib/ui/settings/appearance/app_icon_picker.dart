@@ -239,7 +239,7 @@ class AppIconPreview extends StatelessWidget {
   Widget build(BuildContext context) => ClipPath(
     clipper: _IconMaskClipper(mask),
     child: Image.asset(
-      'assets/brand/goldfish_icon.png',
+      'assets/brand/wanxin_icon.png',
       width: size,
       height: size,
       fit: BoxFit.cover,

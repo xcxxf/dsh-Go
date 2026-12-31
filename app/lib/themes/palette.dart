@@ -49,59 +49,59 @@ abstract final class DshPalette {
 
   // ══ 浅色:暖象牙 ══════════════════════════════════════════
   /// 页面渐变顶 · 暖象牙。
-  static const mistTop = Color(0xFFF7F2E8);
+  static const mistTop = Color(0xFFF4F6FB);
 
   /// 页面渐变底 · 近白暖纸。
-  static const mistBottom = Color(0xFFFBF8F1);
+  static const mistBottom = Color(0xFFF8FAFF);
 
   /// 不透明页面底(渐变的中值;无法铺渐变时用)。
-  static const mist = Color(0xFFF5F1E7);
+  static const mist = Color(0xFFF4F6FB);
 
   /// 面色阶梯(不透明),玻璃关闭或 M3 组件需要实色时用。
-  static const mistLowest = Color(0xFFFDFBF6);
-  static const mistLow = Color(0xFFFAF6EE);
-  static const mistContainer = Color(0xFFF1EBDD);
-  static const mistHigh = Color(0xFFEAE3D3);
-  static const mistHighest = Color(0xFFE2DAC8);
+  static const mistLowest = Color(0xFFFFFFFF);
+  static const mistLow = Color(0xFFFFFFFF);
+  static const mistContainer = Color(0xFFEEF2F9);
+  static const mistHigh = Color(0xFFE5EBF5);
+  static const mistHighest = Color(0xFFDCE4F2);
 
   /// 主文字 · 暖黑(对所有浅色面 ≥ 13)。
-  static const ink = Color(0xFF1F1B14);
+  static const ink = Color(0xFF101828);
 
   /// 次级文字(≥ 6.2)。
-  static const inkMuted = Color(0xFF524B3F);
+  static const inkMuted = Color(0xFF344054);
 
   /// 三级文字 · 时间戳、摘要、占位符(≥ 4.6,仍可承载信息)。
-  static const inkFaint = Color(0xFF6B6355);
+  static const inkFaint = Color(0xFF667085);
 
   /// 禁用 / 纯装饰(约 2.5,**不得**承载必要信息)。
-  static const inkGhost = Color(0xFFA39B8B);
+  static const inkGhost = Color(0xFF98A2B3);
 
   /// 输入框等交互边界(非文字对比 ≥ 3)。
-  static const outlineLight = Color(0xFF8C8474);
+  static const outlineLight = Color(0xFF98A2B3);
 
   /// 分割线 / 发丝描边(装饰性)。
-  static const ruleLight = Color(0xFFDDD5C5);
+  static const ruleLight = Color(0xFFE4E7EC);
 
   /// 暖墨阴影基色:阴影带一点金棕,比纯黑阴影更贴纸面。
   static const shadowInk = Color(0xFF1A1408);
 
   // ══ 深色:曜黑 ══════════════════════════════════════════
-  static const nightTop = Color(0xFF050505);
-  static const nightBottom = Color(0xFF0B0B0D);
-  static const night = Color(0xFF0B0B0D);
-  static const nightLowest = Color(0xFF050505);
-  static const nightLow = Color(0xFF101012);
-  static const nightContainer = Color(0xFF161618);
-  static const nightHigh = Color(0xFF1C1C1F);
-  static const nightHighest = Color(0xFF242427);
+  static const nightTop = Color(0xFF0B0F17);
+  static const nightBottom = Color(0xFF0B0F17);
+  static const night = Color(0xFF0B0F17);
+  static const nightLowest = Color(0xFF0B0F17);
+  static const nightLow = Color(0xFF121826);
+  static const nightContainer = Color(0xFF182032);
+  static const nightHigh = Color(0xFF1E283D);
+  static const nightHighest = Color(0xFF26324A);
 
   /// 主文字 · 象牙白(不是纯白,对深色面 ≥ 10.5)。
-  static const paper = Color(0xFFF5F0E6);
-  static const paperMuted = Color(0xFFC9C2B4);
-  static const paperFaint = Color(0xFFA69F92);
-  static const paperGhost = Color(0xFF6E685E);
+  static const paper = Color(0xFFE9EEF8);
+  static const paperMuted = Color(0xFFB9C3D6);
+  static const paperFaint = Color(0xFF7D8AA3);
+  static const paperGhost = Color(0xFF56627A);
   static const outlineDark = Color(0xFF8A8375);
-  static const ruleDark = Color(0xFF2A2A2C);
+  static const ruleDark = Color(0xFF1E283D);
   static const shadowNight = Color(0xFF000000);
 
   // ══ 中性辅助色(两套共用的语义角色) ═════════════════════
@@ -309,7 +309,7 @@ class NeutralTones {
   final Color terminal, terminalKey;
 
   /// 万心中性色所在的色相(暖金棕)。
-  static const baseHue = 80.0;
+  static const baseHue = 258.0;
 
   /// 万心的中性色(就是 [DshPalette] 的常量)。
   static const defaults = NeutralTones(
@@ -372,7 +372,7 @@ class NeutralTones {
 
   /// 当前主题那套配色的中性色。
   static NeutralTones current(BuildContext context) =>
-      forAccent(Theme.of(context).extension<DshSurfaces>()?.accent ?? AppAccent.gold);
+      forAccent(Theme.of(context).extension<DshSurfaces>()?.accent ?? AppAccent.mist);
 
   /// 把一个按雾蓝调出来的中性色换到 [accent] 的色调上(零散的灰,比如图表
   /// 里的「其他」)。

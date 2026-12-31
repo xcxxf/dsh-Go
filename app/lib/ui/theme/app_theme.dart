@@ -36,7 +36,7 @@ import 'typography.dart';
 ///
 /// [fluid] 灵动档:默认水波换成按压光晕([AppInkGlow])。
 ThemeData buildLightTheme({
-  AppAccent accent = AppAccent.gold,
+  AppAccent accent = AppAccent.mist,
   bool glassBlur = true,
   Locale? glyphLocale,
   Locale? locale,
@@ -64,7 +64,7 @@ ThemeData buildLightTheme({
 
 /// 深色主题。
 ThemeData buildDarkTheme({
-  AppAccent accent = AppAccent.gold,
+  AppAccent accent = AppAccent.mist,
   bool glassBlur = true,
   Locale? glyphLocale,
   Locale? locale,

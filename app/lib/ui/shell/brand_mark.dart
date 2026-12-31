@@ -38,7 +38,7 @@ class BrandMark extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final child = Image.asset(
-      tile ? 'assets/brand/goldfish_icon.png' : 'assets/brand/goldfish.png',
+      tile ? 'assets/brand/wanxin_icon.png' : color != null ? 'assets/brand/wanxin_mark.png' : 'assets/brand/wanxin_icon.png',
       width: tile ? size : size * aspect,
       height: size,
       fit: BoxFit.contain,

@@ -34,7 +34,7 @@ import 'palette.dart';
 /// scope keeps its own italics, weight and underline.
 Map<String, TextStyle> dshHighlightTheme(
   Brightness brightness, [
-  AppAccent accent = AppAccent.gold,
+  AppAccent accent = AppAccent.mist,
   ThemeSyntaxColors? syntax,
 ]) {
   final dark = brightness == Brightness.dark;

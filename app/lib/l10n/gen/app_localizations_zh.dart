@@ -20657,7 +20657,7 @@ class L10nZh extends L10n {
   String get phoneSafeAutoSettingsHint => '连续启动失败时自动启用';
 
   @override
-  String get phoneAccentMist => '雾蓝';
+  String get phoneAccentMist => '靛蓝';
 
   @override
   String get phoneAccentDaiqing => '黛青';
@@ -27683,7 +27683,7 @@ class L10nZh extends L10n {
   String get shellEngineLogs => '引擎日志';
 
   @override
-  String get shellWelcomeMessage => '黑金相伴\n万心所想';
+  String get shellWelcomeMessage => '会读心的\nAI 助手';
 
   @override
   String get shellGetStarted => '开始';

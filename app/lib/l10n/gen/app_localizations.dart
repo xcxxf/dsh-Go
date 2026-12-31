@@ -50666,7 +50666,7 @@ abstract class L10n {
   /// No description provided for @shellWelcomeMessage.
   ///
   /// In zh, this message translates to:
-  /// **'黑金相伴\n万心所想'**
+  /// **'会读心的\nAI 助手'**
   String get shellWelcomeMessage;
 
   /// No description provided for @shellGetStarted.
